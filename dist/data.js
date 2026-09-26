@@ -1,100 +1,73 @@
 export const whatsapp = 'https://wa.me/5534988865366';
 
+// Ofertas 1–8: apresentação enviada pelo cliente. Oferta 9: landing page atual.
 export const products = [
   {
-    slug: 'arte-das-milhas', title: 'A A.R.T.E das Milhas', type: 'Curso gravado', group: 'Cursos', number: '01',
-    eyebrow: 'Aprenda no seu ritmo',
-    summary: 'Um caminho direto para entender, acumular e usar milhas com mais estratégia — mesmo com a agenda cheia.',
-    description: 'Criado para profissionais ocupados, empreendedores e viajantes que querem aprender de forma prática. As aulas gravadas permitem estudar no próprio ritmo e aplicar cada estratégia no dia a dia.',
-    photo: 'casal-torre-eiffel.jpeg',
-    highlights: ['Aulas gravadas e objetivas', 'Estratégias para acumular e usar milhas', 'Acesso ao conteúdo por 3 meses'],
-    forWho: ['Você está começando no universo das milhas.', 'Quer viajar mais sem depender de promoções por acaso.', 'Precisa de um método que caiba na sua rotina.'],
-    steps: ['Entenda como funcionam pontos e milhas.', 'Organize as oportunidades que fazem sentido para seu perfil.', 'Aplique o aprendizado nas próximas viagens.'],
+    slug:'arte-das-milhas', title:'A A.R.T.E das Milhas', type:'Curso gravado', group:'Cursos', source:'Apresentação',
+    summary:'Módulos gravados, claros e objetivos, para aprender a lucrar ou viajar com milhas no próprio ritmo.',
+    description:'O curso foi desenvolvido para profissionais ocupados, empreendedores e viajantes que procuram um método direto e eficiente. As aulas gravadas permitem flexibilidade nos estudos.',
+    highlights:['Aulas gravadas em módulos','Conteúdo prático e de fácil entendimento','Acesso ao curso gravado por 3 meses'],
+    format:'Online, gravado', access:'3 meses'
   },
   {
-    slug: 'consultoria-executiva-premium', title: 'Consultoria Executiva Premium', type: 'Consultoria', group: 'Consultoria', number: '02',
-    eyebrow: 'Acompanhamento próximo',
-    summary: 'Estratégia, suporte e networking para transformar milhas em viagens, economia ou novas oportunidades.',
-    description: 'Uma experiência guiada para quem prefere aprender com troca de experiências e consultoria especializada. O programa reúne encontros em grupo, material didático e uma comunidade ativa.',
-    photo: 'fundadores-paris.jpg',
-    highlights: ['Encontro online ao vivo mensal de 2 horas', 'Material Premium Didático', 'Suporte em grupo de WhatsApp', 'Clube de Vantagens para alunos ativos'],
-    forWho: ['Quer orientação para tomar decisões com mais segurança.', 'Busca aprender com uma comunidade e com especialistas.', 'Deseja usar milhas para viajar, economizar ou gerar renda.'],
-    steps: ['Entre na consultoria e conheça a comunidade.', 'Participe dos encontros mensais e tire dúvidas.', 'Coloque a estratégia em prática com suporte contínuo.'],
+    slug:'consultoria-executiva-premium', title:'Consultoria Executiva Premium', type:'Consultoria', group:'Consultoria', source:'Apresentação',
+    summary:'Aprendizado guiado, suporte e networking para lucrar ou economizar com milhas de forma estratégica.',
+    description:'A consultoria combina encontros em grupo, material didático e suporte. É apresentada para quem quer viajar mais, reduzir custos ou transformar milhas em renda com acompanhamento especializado.',
+    highlights:['Encontro online ao vivo mensal, em grupo, com duração de 2 horas e gravação disponível','Acesso ao Material Premium Didático','Suporte e consultoria no grupo de WhatsApp','Curso A A.R.T.E das Milhas e Clube de Vantagens como bônus informados na apresentação'],
+    format:'Consultoria online em grupo', access:'Consulte as condições atuais'
   },
   {
-    slug: 'renovacao-consultoria', title: 'Renovação da Consultoria Premium', type: 'Continuidade', group: 'Consultoria', number: '03',
-    eyebrow: 'Continue evoluindo',
-    summary: 'Para alunos que querem seguir com o suporte, os encontros e os benefícios da Consultoria Executiva Premium.',
-    description: 'Pensada para quem já participou da Consultoria Executiva Premium e deseja continuar aprendendo, trocando experiências e aproveitando os benefícios da comunidade.',
-    photo: 'casal-louvre.jpeg',
-    highlights: ['Encontro online ao vivo mensal de 2 horas', 'Acesso ao Material Premium Didático', 'Suporte em grupo de WhatsApp', 'Continuidade dos benefícios disponíveis'],
-    forWho: ['Você já faz parte da Consultoria Executiva Premium.', 'Quer continuar com suporte e atualização.', 'Valoriza a troca com outros alunos.'],
-    steps: ['Converse com a equipe sobre a renovação.', 'Confirme as condições vigentes.', 'Continue participando dos encontros e da comunidade.'],
+    slug:'renovacao-consultoria', title:'Renovação da Consultoria Executiva Premium', type:'Renovação', group:'Consultoria', source:'Apresentação',
+    summary:'Continuidade dos encontros, do suporte e dos benefícios para quem já participa da consultoria.',
+    description:'Criada para integrantes da Consultoria Executiva Premium que desejam continuar participando dos grupos e aproveitando os benefícios apresentados pela Patos de Milhas.',
+    highlights:['Encontro online ao vivo mensal, em grupo, com duração de 2 horas','Acesso ao Material Premium Didático','Suporte e consultoria no grupo de WhatsApp'],
+    format:'Renovação da consultoria', access:'Consulte as condições atuais'
   },
   {
-    slug: 'gestao-de-milhas', title: 'Administração de Milhas', type: 'Gestão', group: 'Consultoria', number: '04',
-    eyebrow: 'Sua rotina segue. Suas milhas rendem.',
-    summary: 'A equipe organiza e otimiza seus pontos e milhas para aproximar seus planos de viagem da realidade.',
-    description: 'Para quem não tem tempo de acompanhar o universo das milhas, mas quer aproveitar seus benefícios. A Patos de Milhas cuida da organização, da estratégia e do acompanhamento da sua jornada.',
-    photo: 'noronha.jpeg',
-    highlights: ['Encontro inicial de planejamento', 'Análise de cartões, perfil e objetivos', 'Grupo de WhatsApp com a equipe', 'Revisões periódicas da estratégia'],
-    forWho: ['Você tem pontos ou milhas, mas pouco tempo para gerenciá-los.', 'Quer um plano alinhado aos seus destinos.', 'Prefere acompanhamento especializado.'],
-    steps: ['Compartilhe seus objetivos com a equipe.', 'Receba uma análise inicial e um plano de ação.', 'Acompanhe a gestão e ajuste a rota quando necessário.'],
+    slug:'gestao-de-milhas', title:'Administração / Gestão de Milhas', type:'Serviço', group:'Consultoria', source:'Apresentação',
+    summary:'A equipe organiza e otimiza pontos e milhas de quem quer aproveitar os benefícios sem estudar o tema por conta própria.',
+    description:'A apresentação descreve um serviço para pessoas sem tempo de acompanhar o universo das milhas. A equipe analisa os objetivos, os pontos ou milhas necessários e os cartões de crédito do cliente.',
+    highlights:['Primeiro encontro de 2 horas para análise de objetivos, pontos, milhas e cartões','Grupo de WhatsApp com a equipe para dúvidas e acompanhamento','Encontro presencial de 1 hora e 30 minutos a cada 3 meses'],
+    format:'Gestão com encontros e acompanhamento', access:'Contrato de 12 meses, conforme a apresentação'
   },
   {
-    slug: 'all-accor', title: 'All Accor', type: 'Curso gravado', group: 'Cursos', number: '05',
-    eyebrow: 'Milhas também são estadias',
-    summary: 'Descubra possibilidades da hotelaria e aprenda a planejar hospedagens com mais inteligência.',
-    description: 'Curso gravado em módulos claros e objetivos para quem deseja entender melhor a hotelaria e aproveitar oportunidades de hospedagem com o universo dos pontos e milhas.',
-    photo: 'casal-louvre.jpeg',
-    highlights: ['Módulos gravados', 'Conteúdo objetivo e de fácil entendimento', 'Estudo no seu tempo', 'Acesso ao conteúdo por 3 meses'],
-    forWho: ['Gosta de viajar com conforto.', 'Quer entender melhor os programas de hotelaria.', 'Prefere aprender em aulas gravadas.'],
-    steps: ['Conheça os fundamentos do programa.', 'Entenda as possibilidades de uso dos pontos.', 'Planeje estadias alinhadas aos seus objetivos.'],
+    slug:'all-accor', title:'All Accor', type:'Curso gravado', group:'Cursos', source:'Apresentação',
+    summary:'Curso em módulos sobre como aproveitar a hotelaria de luxo usando milhas aéreas nas hospedagens.',
+    description:'O curso All Accor é apresentado para quem deseja aproveitar melhor a hotelaria de luxo. É gravado em módulos objetivos e de fácil entendimento para assistir no próprio tempo.',
+    highlights:['Curso gravado em módulos','Conteúdo sobre hotelaria e hospedagens com milhas','Acesso ao curso por 3 meses'],
+    format:'Online, gravado', access:'3 meses'
   },
   {
-    slug: 'alerta-de-emissoes', title: 'Alerta de Emissões', type: 'Grupo VIP', group: 'Comunidade', number: '06',
-    eyebrow: 'Oportunidades na hora certa',
-    summary: 'Receba uma curadoria de emissões nacionais e internacionais para encontrar passagens com melhor custo benefício.',
-    description: 'Grupo fechado no Telegram criado para quem quer economizar tempo na busca por passagens. A equipe compartilha oportunidades selecionadas de emissão com milhas ou dinheiro.',
-    photo: 'coliseu.jpeg',
-    highlights: ['Grupo fechado no Telegram', 'Publicações frequentes de emissões', 'Oportunidades nacionais e internacionais', 'Acesso mensal'],
-    forWho: ['Busca passagens com melhor custo benefício.', 'Quer receber oportunidades já selecionadas.', 'Prefere agir quando a emissão fizer sentido.'],
-    steps: ['Entre em contato para verificar o acesso.', 'Receba os alertas no Telegram.', 'Avalie as oportunidades conforme seus planos.'],
+    slug:'alerta-de-emissoes', title:'Alerta de Emissões', type:'Grupo VIP', group:'Grupos', source:'Apresentação',
+    summary:'Grupo fechado no Telegram com oportunidades para emitir passagens nacionais e internacionais.',
+    description:'Criado para quem procura economia e eficiência na emissão de passagens com milhas ou dinheiro. A apresentação informa que oportunidades nacionais e internacionais são publicadas diariamente.',
+    highlights:['Grupo fechado no Telegram','Publicações diárias de oportunidades de emissão','Passagens nacionais e internacionais, com milhas ou dinheiro'],
+    format:'Grupo no Telegram', access:'Acesso mensal'
   },
   {
-    slug: 'milhas-em-primeira-mao', title: 'Milhas em Primeira Mão', type: 'Grupo VIP', group: 'Comunidade', number: '07',
-    eyebrow: 'Informação que chega antes',
-    summary: 'Compras e transferências bonificadas, cartões, promoções e oportunidades do universo das milhas em um só lugar.',
-    description: 'Grupo fechado no Telegram com informações selecionadas diariamente para quem quer acompanhar o mercado de milhas sem perder tempo procurando em vários canais.',
-    photo: 'noronha.jpeg',
-    highlights: ['Informações diárias no Telegram', 'Transferências e compras bonificadas', 'Promoções e cartões de crédito', 'Acesso mensal'],
-    forWho: ['Quer acompanhar oportunidades de milhas.', 'Valoriza informação filtrada e prática.', 'Deseja agir no momento certo.'],
-    steps: ['Solicite as condições atuais.', 'Entre no grupo fechado.', 'Receba as oportunidades em primeira mão.'],
+    slug:'milhas-em-primeira-mao', title:'Milhas em Primeira Mão', type:'Grupo VIP', group:'Grupos', source:'Apresentação',
+    summary:'Informações selecionadas sobre transferências, compras bonificadas, cartões e promoções de milhas.',
+    description:'Grupo fechado no Telegram para acompanhar oportunidades do universo das milhas. A equipe informa que seleciona e compartilha diariamente novidades sobre transferências, compras bonificadas, cartões e promoções.',
+    highlights:['Grupo fechado no Telegram','Informações publicadas diariamente','Transferências e compras bonificadas, cartões e promoções'],
+    format:'Grupo no Telegram', access:'Acesso mensal'
   },
   {
-    slug: 'alem-das-milhas', title: 'Além das Milhas', type: 'Curso presencial', group: 'Cursos', number: '08',
-    eyebrow: 'Uma imersão para ir além',
-    summary: 'Um encontro presencial de quatro horas para aprofundar estratégias, compartilhar experiências e tirar dúvidas.',
-    description: 'Uma imersão presencial em datas programadas pela equipe. O formato combina aulas completas e conversa aberta sobre acumular, utilizar e aproveitar melhor as milhas.',
-    photo: 'fundadores-paris.jpg',
-    highlights: ['Imersão presencial de 4 horas', 'Aulas e troca de experiências', 'Estratégias para acumular e usar milhas', 'Datas e local definidos pela equipe'],
-    forWho: ['Gosta de aprender ao vivo.', 'Quer aprofundar o conhecimento sobre milhas.', 'Valoriza a troca direta com a equipe e outros participantes.'],
-    steps: ['Consulte as próximas datas.', 'Garanta sua participação com a equipe.', 'Viva a imersão e leve novas estratégias para casa.'],
+    slug:'alem-das-milhas', title:'Além das Milhas', type:'Curso presencial', group:'Cursos', source:'Apresentação',
+    summary:'Imersão presencial de 4 horas com aulas e conversa sobre acumular, utilizar e lucrar com milhas.',
+    description:'O curso presencial acontece em datas programadas pela equipe. A proposta é ir além do básico, com aulas completas, troca de experiências e discussões aprofundadas.',
+    highlights:['Imersão presencial com duração de 4 horas','Aulas completas e bate-papo','Discussões sobre acumular, utilizar e lucrar com milhas'],
+    format:'Presencial', access:'Datas e local informados pela equipe'
   },
   {
-    slug: 'o-ceu-e-o-limite', title: 'O Céu é o Limite', type: 'Curso online', group: 'Cursos', number: '09',
-    eyebrow: 'Seu ponto de partida',
-    summary: 'Aprenda os fundamentos para acumular, gerenciar e aproveitar milhas em suas viagens.',
-    description: 'Aulas breves, práticas e objetivas para quem quer transformar os gastos do dia a dia em oportunidades de viagem. Uma jornada online para construir sua base no universo das milhas.',
-    photo: 'casal-torre-eiffel.jpeg',
-    highlights: ['Aulas práticas e objetivas', 'Acúmulo e uso estratégico de milhas', 'Acesso ao conteúdo por 90 dias'],
-    forWho: ['Quer começar do zero.', 'Busca uma forma prática de entender milhas.', 'Prefere estudar online no próprio ritmo.'],
-    steps: ['Aprenda a identificar oportunidades de acúmulo.', 'Organize seus pontos e milhas.', 'Planeje o uso para suas próximas viagens.'],
-    checkout: 'https://pay.kiwify.com.br/Ufzpav7',
-  },
+    slug:'o-ceu-e-o-limite', title:'O Céu é o Limite', type:'Curso online', group:'Cursos', source:'Landing page atual',
+    summary:'Curso online apresentado na landing page atual para começar a acumular, gerenciar e usar milhas.',
+    description:'A landing page atual apresenta o curso como uma introdução prática ao universo das milhas, com aulas objetivas e acesso por 90 dias.',
+    highlights:['Aulas online práticas e objetivas','Conteúdo introdutório sobre acúmulo, gestão e uso de milhas','Acesso por 90 dias, conforme a landing page atual'],
+    format:'Online', access:'90 dias, conforme a landing page atual', checkout:'https://pay.kiwify.com.br/Ufzpav7'
+  }
 ];
 
-export function productHref(product) { return `/produtos/${product.slug}/`; }
+export const productHref = product => '/produtos/' + product.slug + '/';
 export function contactHref(product) {
-  return `${whatsapp}?text=${encodeURIComponent(`Olá! Vim pelo novo site da Patos de Milhas e quero saber mais sobre ${product.title}.`)}`;
+  return whatsapp + '?text=' + encodeURIComponent('Olá! Vim pelo site da Patos de Milhas e gostaria de receber o link de compra e as condições atuais de ' + product.title + '.');
 }
