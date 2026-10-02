@@ -6,17 +6,17 @@ const product = products.find(item => item.slug === slug);
 const arrow = '<span aria-hidden="true">↗</span>';
 const contact = whatsapp + '?text=' + encodeURIComponent('Olá! Vim pelo site da Patos de Milhas e gostaria de conhecer os produtos.');
 const productPhotos = {
-  'arte-das-milhas': 'casal-torre-eiffel.jpeg',
-  'consultoria-executiva-premium': 'diego-francielle.jpg',
-  'renovacao-consultoria': 'diego-francielle.jpg',
+  'arte-das-milhas': 'coliseu.jpeg',
+  'consultoria-executiva-premium': 'fundadores-paris.jpg',
+  'renovacao-consultoria': 'coliseu.jpeg',
   'gestao-de-milhas': 'fundadores-paris.jpg',
-  'all-accor': 'casal-louvre.jpeg',
+  'all-accor': 'fundadores-paris.jpg',
   'alerta-de-emissoes': 'coliseu.jpeg',
   'milhas-em-primeira-mao': 'noronha.jpeg',
   'alem-das-milhas': 'fundadores-paris.jpg',
-  'o-ceu-e-o-limite': 'casal-torre-eiffel.jpeg',
+  'o-ceu-e-o-limite': 'noronha.jpeg',
 };
-const detailPhoto = item => '/assets/' + (productPhotos[item.slug] || 'diego-francielle.jpg');
+const detailPhoto = item => '/assets/' + (productPhotos[item.slug] || 'fundadores-paris.jpg');
 
 function header() {
   return `<header class="header-shell" id="topo"><div class="site-header">
@@ -63,7 +63,7 @@ function home() {
     </section>
 
     <section class="about photo-section" id="sobre">
-      <div class="photo-layer"><img src="/assets/diego-francielle.jpg" alt="" loading="lazy"></div>
+      <div class="photo-layer"><picture><source media="(max-width: 760px)" srcset="/assets/diego-francielle.jpg"><img src="/assets/coliseu.jpeg" alt="" loading="lazy"></picture></div>
       <div class="container about-content">
         <span class="eyebrow reveal" data-motion="left">QUEM SOMOS</span>
         <h2 class="reveal" data-motion="left">Diego, Francielle<br>e a Patos de Milhas.</h2>
@@ -89,7 +89,7 @@ function home() {
       <div class="product-grid">${products.map(card).join('')}</div>
     </div></section>
 
-    <section class="premium photo-section"><div class="photo-layer"><img src="/assets/casal-torre-eiffel.jpeg" alt="" loading="lazy"></div><div class="container premium-grid">
+    <section class="premium photo-section"><div class="photo-layer"><picture><source media="(max-width: 760px)" srcset="/assets/casal-torre-eiffel.jpeg"><img src="/assets/fundadores-paris.jpg" alt="" loading="lazy"></picture></div><div class="container premium-grid">
       <div class="premium-copy reveal"><span class="eyebrow">CONSULTORIA EXECUTIVA PREMIUM</span><h2>Aprendizado guiado, suporte e troca de experiências.</h2><p>A consultoria apresentada pela Patos de Milhas reúne encontros online mensais em grupo, material didático e suporte no WhatsApp.</p><a class="button button-gold" href="/produtos/consultoria-executiva-premium/">Conhecer a consultoria ${arrow}</a></div>
       <div class="premium-panel reveal" data-motion="right"><span>NA APRESENTAÇÃO</span><div><strong>01</strong><p>Encontro online e ao vivo todo mês, em grupo, com duração de 2 horas</p></div><div><strong>02</strong><p>Material Premium Didático</p></div><div><strong>03</strong><p>Suporte e consultoria online no grupo de WhatsApp</p></div></div>
     </div></section>
@@ -156,50 +156,50 @@ document.querySelectorAll('.filter').forEach(button => button.addEventListener('
 if (!reducedMotion && window.gsap) {
   gsap.registerPlugin(ScrollTrigger);
   gsap.from('.intro-item', {
-    autoAlpha: 0, y: 40, filter: 'blur(10px)', duration: 1.1,
-    stagger: 0.13, ease: 'power3.out', delay: 0.1, clearProps: 'filter'
+    autoAlpha: 0, y: 24, filter: 'blur(6px)', duration: 0.7,
+    stagger: 0.075, ease: 'power3.out', delay: 0.05, clearProps: 'filter'
   });
   document.querySelectorAll('.reveal').forEach((el, index) => {
     const direction = el.dataset.motion || (el.classList.contains('product-card') ? ['left', 'up', 'right'][index % 3] : ['up', 'left', 'right'][index % 3]);
     const from = {
-      autoAlpha: 0, x: direction === 'left' ? -54 : direction === 'right' ? 54 : 0,
-      y: direction === 'down' ? -42 : direction === 'up' ? 42 : 0,
-      filter: 'blur(10px)'
+      autoAlpha: 0, x: direction === 'left' ? -28 : direction === 'right' ? 28 : 0,
+      y: direction === 'down' ? -24 : direction === 'up' ? 24 : 0,
+      filter: 'blur(5px)'
     };
     gsap.fromTo(el, from, {
-      autoAlpha: 1, x: 0, y: 0, filter: 'blur(0px)', duration: 0.95,
-      ease: 'power2.out', clearProps: 'transform,filter,opacity,visibility',
-      scrollTrigger: { trigger: el, start: 'top 90%', once: true }
+      autoAlpha: 1, x: 0, y: 0, filter: 'blur(0px)', duration: 0.5,
+      ease: 'power3.out', clearProps: 'transform,filter,opacity,visibility',
+      scrollTrigger: { trigger: el, start: 'top 105%', once: true }
     });
   });
   document.querySelectorAll('.photo-section').forEach(section => {
     const image = section.querySelector('.photo-layer img');
     if (!image) return;
-    gsap.fromTo(image, { yPercent: -6, scale: 1.08 }, {
-      yPercent: 6, scale: 1.02, ease: 'none',
+    gsap.fromTo(image, { yPercent: -2, scale: 1.025 }, {
+      yPercent: 2, scale: 1.025, ease: 'none',
       scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: 1 }
     });
   });
   if (document.querySelector('.hero-content')) {
     gsap.to('.hero-content', {
-      yPercent: -11, autoAlpha: 0.22, filter: 'blur(8px)', ease: 'none',
-      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.8 }
+      yPercent: -4, autoAlpha: 0.8, filter: 'blur(2px)', ease: 'none',
+      scrollTrigger: { trigger: '.hero', start: 'bottom 75%', end: 'bottom top', scrub: 0.8 }
     });
   }
   if (document.querySelector('.offer-intro h2')) {
     gsap.to('.offer-intro h2', {
-      x: -68, autoAlpha: 0.75, ease: 'none',
-      scrollTrigger: { trigger: '.offer-intro', start: 'top 28%', end: 'bottom top', scrub: 1 }
+      x: -26, ease: 'none',
+      scrollTrigger: { trigger: '.offer-intro', start: 'bottom 85%', end: 'bottom top', scrub: 1 }
     });
     gsap.to('.offer-mascot', {
-      x: 64, y: 35, ease: 'none',
-      scrollTrigger: { trigger: '.offer-intro', start: 'top 28%', end: 'bottom top', scrub: 1 }
+      x: 30, y: 12, ease: 'none',
+      scrollTrigger: { trigger: '.offer-intro', start: 'bottom 85%', end: 'bottom top', scrub: 1 }
     });
   }
   if (document.querySelector('.premium-panel')) {
     gsap.to('.premium-panel', {
-      x: 70, y: 30, autoAlpha: 0.25, ease: 'none',
-      scrollTrigger: { trigger: '.premium', start: 'center center', end: 'bottom top', scrub: 1 }
+      x: 28, y: 12, ease: 'none',
+      scrollTrigger: { trigger: '.premium', start: 'bottom 85%', end: 'bottom top', scrub: 1 }
     });
   }
   if (matchMedia('(pointer:fine)').matches) {

@@ -27,24 +27,25 @@ html.lenis,html.lenis body{height:auto}
 main,section,footer{min-width:0}
 .photo-section{position:relative;isolation:isolate;overflow:hidden;background:#0b0d11}
 .photo-layer{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-.photo-layer img{width:100%;height:112%;object-fit:cover;will-change:transform}
+.photo-layer picture{position:absolute;inset:0;display:block}
+.photo-layer img{position:absolute;right:0;top:-2%;width:min(52%,760px);height:104%;max-width:none;object-fit:cover;mask-image:linear-gradient(90deg,transparent 0%,#000 18%);will-change:transform}
 .photo-section::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none}
 .photo-section>.container{position:relative;z-index:2}
 
 .hero{min-height:100svh;padding:132px 0 0;display:flex;flex-direction:column;justify-content:center;background:#0b0d11}
-.hero .photo-layer img{object-position:center 57%}
-.hero::before{background:linear-gradient(90deg,rgba(5,8,13,.98) 0%,rgba(5,8,13,.95) 30%,rgba(5,8,13,.68) 53%,rgba(5,8,13,.26) 100%),linear-gradient(0deg,rgba(5,8,13,.68),transparent 38%)}
+.hero .photo-layer img{object-position:center 68%}
+.hero::before{background:linear-gradient(90deg,rgba(5,8,13,.98) 0%,rgba(5,8,13,.94) 37%,rgba(5,8,13,.64) 58%,rgba(5,8,13,.12) 100%),linear-gradient(0deg,rgba(5,8,13,.62),transparent 38%)}
 .hero-content{flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:610px;padding-top:22px;padding-bottom:72px}
 .hero-content .eyebrow{margin-bottom:28px}
-.hero h1{max-width:780px;font-size:clamp(66px,7.2vw,112px);line-height:.99;margin:0 0 28px}
+.hero h1{max-width:820px;font-size:clamp(60px,6.1vw,90px);line-height:1;margin:0 0 28px}
 .hero h1 span{display:block}
 .hero-text{max-width:530px;color:#e1e0df;font-size:17px;line-height:1.7}
 .hero-actions{margin-top:27px}
 .hero-bottom{flex:none;height:70px;position:relative;z-index:2;border-top-color:rgba(255,255,255,.35);color:#f1ede7;font-size:11px}
 
 .about{min-height:740px;display:flex;align-items:center;padding:125px 0;background:#0b0d11}
-.about .photo-layer img{object-position:center 41%}
-.about::before{background:linear-gradient(90deg,rgba(6,8,12,.98) 0%,rgba(6,8,12,.94) 34%,rgba(6,8,12,.62) 58%,rgba(6,8,12,.12) 100%),linear-gradient(0deg,rgba(6,8,12,.38),transparent 50%)}
+.about .photo-layer img{object-position:center 68%}
+.about::before{background:linear-gradient(90deg,rgba(6,8,12,.98) 0%,rgba(6,8,12,.93) 38%,rgba(6,8,12,.63) 61%,rgba(6,8,12,.13) 100%),linear-gradient(0deg,rgba(6,8,12,.38),transparent 50%)}
 .about-content{display:flex;flex-direction:column;align-items:flex-start;max-width:1280px}
 .about-content h2{max-width:730px;margin:24px 0 27px}
 .about-content .lead{max-width:540px;margin-bottom:16px}
@@ -52,14 +53,14 @@ main,section,footer{min-width:0}
 .about-content .text-action{margin-top:21px}
 
 .premium{min-height:740px;padding:130px 0;display:flex;align-items:center;background:#111317}
-.premium .photo-layer img{object-position:center 60%}
+.premium .photo-layer img{object-position:center 67%}
 .premium::before{background:linear-gradient(90deg,rgba(7,9,13,.96),rgba(7,9,13,.86) 38%,rgba(7,9,13,.48) 69%,rgba(7,9,13,.44)),linear-gradient(0deg,rgba(7,9,13,.6),transparent 55%)}
 .premium-grid{grid-template-columns:minmax(0,1fr) minmax(0,.82fr);gap:8%}
 .premium-copy p{color:#e4e0d8}
 .premium-panel{backdrop-filter:blur(14px);background:rgba(20,23,28,.72);box-shadow:0 28px 70px rgba(0,0,0,.34)}
 
 .detail-hero{min-height:690px;padding:168px 0 105px;display:flex;align-items:center;background:#0b0d11}
-.detail-hero .photo-layer img{object-position:center 52%}
+.detail-hero .photo-layer img{object-position:center 65%}
 .detail-hero::before{background:linear-gradient(90deg,rgba(5,8,13,.98) 0%,rgba(5,8,13,.94) 33%,rgba(5,8,13,.75) 59%,rgba(5,8,13,.31) 100%),linear-gradient(0deg,rgba(5,8,13,.48),transparent 50%)}
 .detail-hero-content{width:min(100% - 80px,1280px)}
 .detail-hero .back-link{margin-bottom:68px}
@@ -75,6 +76,7 @@ main,section,footer{min-width:0}
 .products,.club,.detail-overview,.detail-includes,.detail-contact,.site-footer{overflow:hidden}
 
 @media(max-width:760px){
+  .photo-layer img{top:-2%;width:100%;height:104%;mask-image:none}
   .site-header{backdrop-filter:none;background:rgba(25,29,36,.92)}
   .nav{transform:none;clip-path:inset(0 0 0 100%);opacity:0;pointer-events:none;transition:clip-path .4s ease,opacity .35s ease}
   .menu-open .nav{transform:none;clip-path:inset(0);opacity:1;pointer-events:auto}
