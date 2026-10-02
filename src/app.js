@@ -3,9 +3,20 @@ import { products, productHref, contactHref, whatsapp } from './data.js';
 const root = document.querySelector('#app');
 const slug = location.pathname.match(/^\/produtos\/([^/]+)\/?$/)?.[1];
 const product = products.find(item => item.slug === slug);
-const isDetail = Boolean(product);
 const arrow = '<span aria-hidden="true">↗</span>';
 const contact = whatsapp + '?text=' + encodeURIComponent('Olá! Vim pelo site da Patos de Milhas e gostaria de conhecer os produtos.');
+const productPhotos = {
+  'arte-das-milhas': 'casal-torre-eiffel.jpeg',
+  'consultoria-executiva-premium': 'diego-francielle.jpg',
+  'renovacao-consultoria': 'diego-francielle.jpg',
+  'gestao-de-milhas': 'fundadores-paris.jpg',
+  'all-accor': 'casal-louvre.jpeg',
+  'alerta-de-emissoes': 'coliseu.jpeg',
+  'milhas-em-primeira-mao': 'noronha.jpeg',
+  'alem-das-milhas': 'fundadores-paris.jpg',
+  'o-ceu-e-o-limite': 'casal-torre-eiffel.jpeg',
+};
+const detailPhoto = item => '/assets/' + (productPhotos[item.slug] || 'diego-francielle.jpg');
 
 function header() {
   return `<header class="header-shell" id="topo"><div class="site-header">
@@ -40,28 +51,27 @@ function home() {
   document.title = 'Patos de Milhas | Cursos, consultoria e milhas';
   document.querySelector('meta[name="description"]').content = 'Conheça Diego e Francielle, os cursos, a consultoria e os grupos da Patos de Milhas.';
   return `${header()}<main>
-    <section class="hero section-grid">
-      <div class="hero-glow"></div><div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="pill eyebrow intro-item"><span class="pill-dot"></span> CURSOS · CONSULTORIA · GRUPOS VIP</p>
-          <h1 class="intro-item">Descubra o mundo <span>através das milhas.</span></h1>
-          <p class="hero-text intro-item">Aprenda a usar milhas para viajar, conheça a consultoria e acompanhe oportunidades com a Patos de Milhas.</p>
-          <div class="hero-actions intro-item"><a class="button button-gold" href="#produtos">Conhecer os produtos ${arrow}</a><a class="secondary-link" href="#sobre">Quem está por trás <span>↓</span></a></div>
-        </div>
-        <div class="hero-visual intro-item">
-          <div class="hero-photo"><img src="/assets/diego-francielle.jpg" alt="Diego e Francielle, fundadores da Patos de Milhas" fetchpriority="high"></div>
-          <div class="floating-note note-one"><small>CURSO GRAVADO</small><strong>A A.R.T.E das Milhas</strong><span>Aprenda no seu ritmo</span></div>
-          <div class="floating-note note-two"><small>CONSULTORIA</small><strong>Executiva Premium</strong><span>Encontros mensais em grupo</span></div>
-          <div class="hero-photo-caption">DIEGO & FRANCIELLE <span>— FUNDADORES</span></div>
-        </div>
-      </div><div class="hero-bottom container"><span>01 / PATOS DE MILHAS</span><span>EXPLORE O SITE ↓</span></div>
+    <section class="hero photo-section">
+      <div class="photo-layer"><img src="/assets/casal-louvre.jpeg" alt="" fetchpriority="high"></div>
+      <div class="container hero-content">
+        <p class="eyebrow intro-item">PATOS DE MILHAS · CURSOS E CONSULTORIA</p>
+        <h1 class="intro-item">Descubra o mundo <span>através das milhas.</span></h1>
+        <p class="hero-text intro-item">Aprenda a viajar com milhas, conheça a consultoria e acompanhe oportunidades com a Patos de Milhas.</p>
+        <div class="hero-actions intro-item"><a class="button button-gold" href="#produtos">Conhecer os produtos ${arrow}</a><a class="secondary-link" href="#sobre">Conheça Diego e Francielle <span>↓</span></a></div>
+      </div>
+      <div class="container hero-bottom"><span>Diego e Francielle · Patos de Milhas</span><span>Role para explorar ↓</span></div>
     </section>
 
-    <section class="about section-grid" id="sobre"><div class="container about-grid">
-      <div class="section-heading reveal"><span class="eyebrow">QUEM SOMOS</span><h2>Milhas fazem parte da nossa história.</h2></div>
-      <div class="about-copy reveal"><p class="lead">Somos Diego e Francielle, pais de duas filhas e amantes de viagens.</p><p>Na Patos de Milhas, compartilhamos conhecimento sobre milhas por meio de cursos, consultoria, gestão e grupos de oportunidades.</p><a class="text-action" href="#produtos">Veja as formas de aprender e participar ${arrow}</a></div>
-      <div class="about-image reveal"><img src="/assets/casal-louvre.jpeg" alt="Diego e Francielle no Museu do Louvre" loading="lazy"><span>02 / DIEGO & FRANCIELLE</span></div>
-    </div></section>
+    <section class="about photo-section" id="sobre">
+      <div class="photo-layer"><img src="/assets/diego-francielle.jpg" alt="" loading="lazy"></div>
+      <div class="container about-content">
+        <span class="eyebrow reveal" data-motion="left">QUEM SOMOS</span>
+        <h2 class="reveal" data-motion="left">Diego, Francielle<br>e a Patos de Milhas.</h2>
+        <p class="lead reveal" data-motion="left">Somos Diego e Francielle, pais de duas filhas e amantes de viagens.</p>
+        <p class="reveal" data-motion="left">Na Patos de Milhas, compartilhamos conhecimento sobre milhas por meio de cursos, consultoria, gestão e grupos de oportunidades.</p>
+        <a class="text-action reveal" data-motion="left" href="#produtos">Conheça os produtos ${arrow}</a>
+      </div>
+    </section>
 
     <section class="offer-intro section-grid"><div class="container offer-intro-grid">
       <div class="offer-mascot reveal"><img src="/assets/mascote-patos-de-milhas.png" alt="Mascote oficial da Patos de Milhas" loading="lazy"></div>
@@ -69,7 +79,7 @@ function home() {
     </div></section>
 
     <section class="products section-grid" id="produtos"><div class="container">
-      <div class="products-heading"><div class="reveal"><span class="eyebrow">CURSOS E SERVIÇOS</span><h2>Conheça os produtos.</h2></div><p class="reveal">Informações organizadas a partir da apresentação enviada e da landing page atual. Abra um produto para ver o conteúdo completo.</p></div>
+      <div class="products-heading"><div class="reveal"><span class="eyebrow">CURSOS E SERVIÇOS</span><h2>Conheça os produtos.</h2></div><p class="reveal">Cursos, consultoria, gestão de milhas e grupos de oportunidades. Explore cada produto e veja o que ele inclui.</p></div>
       <div class="filter-bar reveal" role="group" aria-label="Filtrar produtos">
         <button class="filter active" data-filter="Todos" aria-pressed="true">Todos <span>${products.length}</span></button>
         <button class="filter" data-filter="Cursos" aria-pressed="false">Cursos</button>
@@ -79,9 +89,9 @@ function home() {
       <div class="product-grid">${products.map(card).join('')}</div>
     </div></section>
 
-    <section class="premium section-grid"><div class="container premium-grid">
+    <section class="premium photo-section"><div class="photo-layer"><img src="/assets/casal-torre-eiffel.jpeg" alt="" loading="lazy"></div><div class="container premium-grid">
       <div class="premium-copy reveal"><span class="eyebrow">CONSULTORIA EXECUTIVA PREMIUM</span><h2>Aprendizado guiado, suporte e troca de experiências.</h2><p>A consultoria apresentada pela Patos de Milhas reúne encontros online mensais em grupo, material didático e suporte no WhatsApp.</p><a class="button button-gold" href="/produtos/consultoria-executiva-premium/">Conhecer a consultoria ${arrow}</a></div>
-      <div class="premium-panel reveal"><span>NA APRESENTAÇÃO</span><div><strong>01</strong><p>Encontro online e ao vivo todo mês, em grupo, com duração de 2 horas</p></div><div><strong>02</strong><p>Material Premium Didático</p></div><div><strong>03</strong><p>Suporte e consultoria online no grupo de WhatsApp</p></div></div>
+      <div class="premium-panel reveal" data-motion="right"><span>NA APRESENTAÇÃO</span><div><strong>01</strong><p>Encontro online e ao vivo todo mês, em grupo, com duração de 2 horas</p></div><div><strong>02</strong><p>Material Premium Didático</p></div><div><strong>03</strong><p>Suporte e consultoria online no grupo de WhatsApp</p></div></div>
     </div></section>
 
     <section class="club section-grid" id="clube"><div class="container club-grid">
@@ -96,13 +106,16 @@ function detail(item) {
   const action = item.checkout || contactHref(item);
   const actionText = item.checkout ? 'Acessar link de compra' : 'Solicitar link de compra';
   return `${header()}<main class="detail-main">
-    <section class="detail-hero section-grid"><div class="container detail-hero-grid">
-      <div class="detail-copy"><a class="back-link intro-item" href="/#produtos">← Voltar aos produtos</a><div class="pill eyebrow intro-item"><span class="pill-dot"></span> ${item.type.toUpperCase()}</div><h1 class="intro-item">${item.title}</h1><p class="detail-lead intro-item">${item.summary}</p><div class="detail-actions intro-item"><a class="button button-gold" href="${action}" target="_blank" rel="noopener">${actionText} ${arrow}</a><a class="secondary-link" href="#sobre-produto">Conheça por dentro ↓</a></div></div>
-      <div class="detail-art intro-item"><div class="detail-art-frame"><span>PATOS DE MILHAS</span><img src="/assets/mascote-patos-de-milhas.png" alt="Mascote da Patos de Milhas"><small>${item.format}</small></div></div>
+    <section class="detail-hero photo-section"><div class="photo-layer"><img src="${detailPhoto(item)}" alt="" fetchpriority="high"></div><div class="container detail-hero-content">
+      <a class="back-link intro-item" href="/#produtos">← Voltar aos produtos</a>
+      <span class="eyebrow intro-item">${item.type.toUpperCase()}</span>
+      <h1 class="intro-item">${item.title}</h1>
+      <p class="detail-lead intro-item">${item.summary}</p>
+      <div class="detail-actions intro-item"><a class="button button-gold" href="${action}" target="_blank" rel="noopener">${actionText} ${arrow}</a><a class="secondary-link" href="#sobre-produto">Conheça por dentro ↓</a></div>
     </div></section>
     <section class="detail-overview section-grid" id="sobre-produto"><div class="container detail-overview-grid"><div class="reveal"><span class="eyebrow">SOBRE O PRODUTO</span><h2>O que você encontra aqui.</h2></div><div class="reveal"><p class="lead">${item.description}</p><div class="meta-pair"><span>FORMATO</span><strong>${item.format}</strong></div><div class="meta-pair"><span>ACESSO</span><strong>${item.access}</strong></div></div></div></section>
     <section class="detail-includes section-grid"><div class="container"><div class="reveal"><span class="eyebrow">CONTEÚDO E BENEFÍCIOS</span><h2>Por dentro da oferta.</h2></div><div class="include-list">${item.highlights.map((line,index)=>`<div class="include-row reveal"><span>${String(index+1).padStart(2,'0')}</span><p>${line}</p></div>`).join('')}</div></div></section>
-    <section class="detail-contact section-grid"><div class="container detail-contact-grid"><div class="reveal"><span class="eyebrow">PRÓXIMO PASSO</span><h2>${item.checkout ? 'Acesse a página de compra.' : 'Peça o link e confirme as condições atuais.'}</h2><p>${item.checkout ? 'O link abaixo leva ao checkout público exibido na landing page atual.' : 'A apresentação informa o produto, mas não fornece um checkout individual. A equipe da Patos de Milhas pode enviar o link e confirmar disponibilidade e valores.'}</p><a class="button button-gold" href="${action}" target="_blank" rel="noopener">${actionText} ${arrow}</a></div><div class="detail-contact-side reveal"><span>FONTE DO CONTEÚDO</span><strong>${item.source}</strong><span>OUTROS PRODUTOS</span><a href="/#produtos">Voltar à vitrine ${arrow}</a></div></div></section>
+    <section class="detail-contact section-grid"><div class="container detail-contact-grid"><div class="reveal"><span class="eyebrow">PRÓXIMO PASSO</span><h2>${item.checkout ? 'Acesse a página de compra.' : 'Peça seu link de compra.'}</h2><p>${item.checkout ? 'Confira os detalhes finais da inscrição no checkout.' : 'Converse com a equipe para receber o link de compra e confirmar disponibilidade e condições atuais.'}</p><a class="button button-gold" href="${action}" target="_blank" rel="noopener">${actionText} ${arrow}</a></div><div class="detail-contact-side reveal"><span>OUTROS PRODUTOS</span><a href="/#produtos">Voltar à vitrine ${arrow}</a></div></div></section>
   </main>${footer()}${cursor()}`;
 }
 
@@ -110,12 +123,29 @@ function cursor(){ return '<div class="cursor" aria-hidden="true"><span class="c
 root.innerHTML = product ? detail(product) : home();
 
 const menuButton = document.querySelector('.menu-toggle');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lenis;
+if (!reducedMotion && window.Lenis && window.gsap && window.ScrollTrigger) {
+  lenis = new Lenis({ duration: 1.08, anchors: true, smoothWheel: true });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(time => lenis.raf(time * 1000));
+  gsap.ticker.lagSmoothing(0);
+}
 menuButton?.addEventListener('click', () => {
   const open = document.body.classList.toggle('menu-open');
   menuButton.setAttribute('aria-expanded', String(open));
   menuButton.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+  if (lenis) {
+    if (open) lenis.stop();
+    else lenis.start();
+  }
 });
-document.querySelectorAll('.nav a').forEach(link => link.addEventListener('click', () => document.body.classList.remove('menu-open')));
+document.querySelectorAll('.nav a').forEach(link => link.addEventListener('click', () => {
+  document.body.classList.remove('menu-open');
+  menuButton?.setAttribute('aria-expanded', 'false');
+  menuButton?.setAttribute('aria-label', 'Abrir menu');
+  lenis?.start();
+}));
 document.querySelectorAll('.filter').forEach(button => button.addEventListener('click', () => {
   document.querySelectorAll('.filter').forEach(filter => { filter.classList.remove('active'); filter.setAttribute('aria-pressed','false'); });
   button.classList.add('active'); button.setAttribute('aria-pressed','true');
@@ -123,15 +153,54 @@ document.querySelectorAll('.filter').forEach(button => button.addEventListener('
   if (window.ScrollTrigger) ScrollTrigger.refresh();
 }));
 
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (!reducedMotion && window.gsap) {
   gsap.registerPlugin(ScrollTrigger);
-  gsap.from('.intro-item', { opacity:0, y:32, duration:0.9, stagger:0.1, ease:'power3.out', delay:0.1 });
-  document.querySelectorAll('.reveal').forEach(el => gsap.from(el, {
-    scrollTrigger:{trigger:el,start:'top 91%',once:true}, opacity:0, y:30, duration:0.8, ease:'power2.out', clearProps:'opacity,transform'
-  }));
-  if (document.querySelector('.hero-photo img')) {
-    gsap.to('.hero-photo img',{yPercent:8,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.from('.intro-item', {
+    autoAlpha: 0, y: 40, filter: 'blur(10px)', duration: 1.1,
+    stagger: 0.13, ease: 'power3.out', delay: 0.1, clearProps: 'filter'
+  });
+  document.querySelectorAll('.reveal').forEach((el, index) => {
+    const direction = el.dataset.motion || (el.classList.contains('product-card') ? ['left', 'up', 'right'][index % 3] : ['up', 'left', 'right'][index % 3]);
+    const from = {
+      autoAlpha: 0, x: direction === 'left' ? -54 : direction === 'right' ? 54 : 0,
+      y: direction === 'down' ? -42 : direction === 'up' ? 42 : 0,
+      filter: 'blur(10px)'
+    };
+    gsap.fromTo(el, from, {
+      autoAlpha: 1, x: 0, y: 0, filter: 'blur(0px)', duration: 0.95,
+      ease: 'power2.out', clearProps: 'transform,filter,opacity,visibility',
+      scrollTrigger: { trigger: el, start: 'top 90%', once: true }
+    });
+  });
+  document.querySelectorAll('.photo-section').forEach(section => {
+    const image = section.querySelector('.photo-layer img');
+    if (!image) return;
+    gsap.fromTo(image, { yPercent: -6, scale: 1.08 }, {
+      yPercent: 6, scale: 1.02, ease: 'none',
+      scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: 1 }
+    });
+  });
+  if (document.querySelector('.hero-content')) {
+    gsap.to('.hero-content', {
+      yPercent: -11, autoAlpha: 0.22, filter: 'blur(8px)', ease: 'none',
+      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.8 }
+    });
+  }
+  if (document.querySelector('.offer-intro h2')) {
+    gsap.to('.offer-intro h2', {
+      x: -68, autoAlpha: 0.75, ease: 'none',
+      scrollTrigger: { trigger: '.offer-intro', start: 'top 28%', end: 'bottom top', scrub: 1 }
+    });
+    gsap.to('.offer-mascot', {
+      x: 64, y: 35, ease: 'none',
+      scrollTrigger: { trigger: '.offer-intro', start: 'top 28%', end: 'bottom top', scrub: 1 }
+    });
+  }
+  if (document.querySelector('.premium-panel')) {
+    gsap.to('.premium-panel', {
+      x: 70, y: 30, autoAlpha: 0.25, ease: 'none',
+      scrollTrigger: { trigger: '.premium', start: 'center center', end: 'bottom top', scrub: 1 }
+    });
   }
   if (matchMedia('(pointer:fine)').matches) {
     const customCursor=document.querySelector('.cursor');
@@ -145,5 +214,6 @@ if (!reducedMotion && window.gsap) {
       el.addEventListener('mouseleave',()=>customCursor.classList.remove('active'));
     });
   }
+  window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
 }
 
