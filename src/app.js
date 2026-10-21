@@ -82,9 +82,18 @@ if (reducedMotion) {
     setTimeout(() => pageRoot.classList.remove('incoming-transition', 'is-entering'), 1050);
   });
 } else {
-  Promise.all([wait(1250), Promise.race([pageLoaded, wait(2600)])]).then(() => {
-    pageRoot.classList.add('is-ready');
-    setTimeout(() => pageRoot.classList.remove('is-preloading', 'is-ready'), 450);
+  Promise.all([wait(650), Promise.race([pageLoaded, wait(2200)])]).then(() => {
+    const windowFrame = document.querySelector('.preloader__window');
+    if (windowFrame) {
+      const { width, height } = windowFrame.getBoundingClientRect();
+      const scale = Math.max(innerWidth / width, innerHeight / height) * 1.7;
+      windowFrame.style.setProperty('--window-scale', String(scale));
+    }
+    pageRoot.classList.add('is-zooming');
+    setTimeout(() => {
+      pageRoot.classList.add('is-ready');
+      setTimeout(() => pageRoot.classList.remove('is-preloading', 'is-ready', 'is-zooming'), 360);
+    }, 1080);
   });
 }
 
@@ -106,7 +115,7 @@ document.addEventListener('click', event => {
 });
 window.addEventListener('pageshow', event => {
   if (!event.persisted) return;
-  pageRoot.classList.remove('is-transitioning', 'incoming-transition', 'is-entering', 'is-preloading', 'is-ready');
+  pageRoot.classList.remove('is-transitioning', 'incoming-transition', 'is-entering', 'is-preloading', 'is-ready', 'is-zooming');
   navigating = false;
   lenis?.start();
 });
