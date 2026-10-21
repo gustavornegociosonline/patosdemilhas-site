@@ -147,9 +147,6 @@ if (!reducedMotion && window.gsap && window.ScrollTrigger) {
   if (!compact) {
     const homeHero = document.querySelector('.sky-hero');
     if (homeHero) {
-      gsap.to('.cloud-left', { xPercent: -16, yPercent: -18, ease: 'none', scrollTrigger: { trigger: homeHero, start: 'top top', end: 'bottom top', scrub: .8 } });
-      gsap.to('.cloud-right', { xPercent: 13, yPercent: 12, ease: 'none', scrollTrigger: { trigger: homeHero, start: 'top top', end: 'bottom top', scrub: .8 } });
-      gsap.to('.hero-plane', { xPercent: -32, yPercent: -33, rotate: -6, ease: 'none', scrollTrigger: { trigger: homeHero, start: 'top top', end: 'bottom top', scrub: .8 } });
     }
     const flight = document.querySelector('.flight-intro');
     if (flight) gsap.fromTo('.flight-photo', { yPercent: 0 }, { yPercent: -7, ease: 'none', scrollTrigger: { trigger: flight, start: 'top bottom', end: 'bottom top', scrub: 1 } });
