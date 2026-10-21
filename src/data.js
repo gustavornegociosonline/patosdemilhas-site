@@ -28,7 +28,7 @@ export const products = [
     summary:'A equipe organiza e otimiza pontos e milhas de quem quer aproveitar os benefícios sem estudar o tema por conta própria.',
     description:'Para quem não tem tempo de acompanhar o universo das milhas, a equipe analisa objetivos, pontos ou milhas necessários e cartões de crédito para orientar as estratégias.',
     highlights:['Primeiro encontro de 2 horas para análise de objetivos, pontos, milhas e cartões','Grupo de WhatsApp com a equipe para dúvidas e acompanhamento','Encontro presencial de 1 hora e 30 minutos a cada 3 meses'],
-    format:'Gestão com encontros e acompanhamento', access:'Contrato de 12 meses'
+    format:'Gestão com encontros e acompanhamento', access:'Contrato de 12 meses, conforme a apresentação'
   },
   {
     slug:'all-accor', title:'All Accor', type:'Curso gravado', group:'Cursos', source:'Apresentação',
@@ -62,8 +62,8 @@ export const products = [
     slug:'o-ceu-e-o-limite', title:'O Céu é o Limite', type:'Curso online', group:'Cursos', source:'Landing page atual',
     summary:'Curso online para começar a acumular, gerenciar e usar milhas.',
     description:'Uma introdução prática ao universo das milhas, com aulas objetivas e acesso por 90 dias.',
-    highlights:['Aulas online práticas e objetivas','Conteúdo introdutório sobre acúmulo, gestão e uso de milhas','Acesso por 90 dias'],
-    format:'Online', access:'90 dias', checkout:'https://pay.kiwify.com.br/Ufzpav7'
+    highlights:['Aulas online práticas e objetivas','Conteúdo introdutório sobre acúmulo, gestão e uso de milhas','Acesso por 90 dias, conforme a landing page atual'],
+    format:'Online', access:'90 dias, conforme a landing page atual', checkout:'https://pay.kiwify.com.br/Ufzpav7'
   }
 ];
 

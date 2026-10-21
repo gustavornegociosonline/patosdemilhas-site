@@ -14,7 +14,9 @@ const publicAssets = [
   'fundadores-consultoria.webp', 'fundadores-cafe.webp',
   'fundadores-cidade.webp', 'fundadores-encontro.webp',
   'fundadores-evento.webp', 'fundadores-vinho.webp',
-  'mascote-patos-de-milhas.webp',
+  'nuvens_11zon.webp', 'nuvens-1024x387.webp',
+  'container-5-1024x588.webp', 'hero-1-scaled.webp',
+  'nuvem-1-1024x506.webp', 'nuvem-1024x635.webp',
   'gsap.min.js', 'ScrollTrigger.min.js', 'lenis.min.js',
 ];
 for (const file of publicAssets) {
@@ -31,7 +33,7 @@ await writeFile(join(dist, 'app.js'), app.replace("from './data.js'", `from './d
 const html = (await readFile(join(source, 'index.html'), 'utf8'))
   .replace('/styles.css"', `/styles.css?v=${revision}"`)
   .replace('/app.js"', `/app.js?v=${revision}"`);
-const homeHtml = html.replace('    <link rel="stylesheet"', '    <link rel="preload" as="image" href="/assets/fundadores-retrato.webp" fetchpriority="high">\n    <link rel="stylesheet"');
+const homeHtml = html.replace('    <link rel="stylesheet"', '    <link rel="preload" as="image" href="/assets/hero-1-scaled.webp" fetchpriority="high">\n    <link rel="preload" as="image" href="/assets/fundadores-retrato.webp" fetchpriority="high">\n    <link rel="stylesheet"');
 await writeFile(join(dist, 'index.html'), homeHtml);
 for (const product of products) {
   const directory = join(dist, 'produtos', product.slug);
