@@ -13,7 +13,11 @@
   --display: 'Barlow Condensed', Impact, sans-serif;
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 100px; overflow-x: clip; }
+html { scroll-behavior: smooth; scroll-padding-top: 100px; overflow-x: clip; scrollbar-color: var(--gold) #111; scrollbar-width: thin; }
+html::-webkit-scrollbar { width: 10px; }
+html::-webkit-scrollbar-track { background: #111; }
+html::-webkit-scrollbar-thumb { border: 2px solid #111; border-radius: 99px; background: var(--gold); }
+html::-webkit-scrollbar-thumb:hover { background: var(--gold-light); }
 body { margin: 0; overflow-x: clip; background: var(--ink); color: var(--text); font: 400 16px/1.6 var(--font); -webkit-font-smoothing: antialiased; }
 body.menu-open { overflow: hidden; }
 html.lenis, html.lenis body { height: auto; }
@@ -25,6 +29,16 @@ img { display: block; max-width: 100%; width: 100%; }
 h1, h2, h3, p { margin-top: 0; }
 ::selection { background: var(--gold); color: var(--ink); }
 :focus-visible { outline: 2px solid var(--gold-light); outline-offset: 4px; }
+.scroll-progress { position: fixed; z-index: 190; inset: 0 0 auto; height: 3px; pointer-events: none; background: rgba(255,255,255,.08); }
+.scroll-progress span { display: block; width: 100%; height: 100%; transform: scaleX(0); transform-origin: left center; background: var(--gold); box-shadow: 0 0 12px rgba(221,177,107,.45); }
+.custom-cursor { position: fixed; z-index: 500; top: 0; left: 0; display: grid; width: 36px; height: 36px; place-items: center; opacity: 0; pointer-events: none; will-change: transform; }
+.custom-cursor.is-visible { opacity: 1; }
+.custom-cursor__ring { position: absolute; inset: 0; border: 1px solid rgba(240,211,159,.8); border-radius: 50%; background: rgba(221,177,107,.08); transition: transform .25s ease, background .25s ease, border-color .25s ease; }
+.custom-cursor__dot { position: relative; width: 5px; height: 5px; border-radius: 50%; background: var(--gold-light); box-shadow: 0 0 8px rgba(221,177,107,.5); transition: transform .2s ease; }
+.custom-cursor.is-active .custom-cursor__ring { transform: scale(1.45); border-color: var(--gold); background: rgba(221,177,107,.17); }
+.custom-cursor.is-active .custom-cursor__dot { transform: scale(.7); }
+.custom-cursor.is-pressed .custom-cursor__ring { transform: scale(.84); background: rgba(221,177,107,.28); }
+.has-custom-cursor, .has-custom-cursor * { cursor: none !important; }
 /* A short brand-led loader and a seamless nine-bar page transition. */
 .is-preloading body, .incoming-transition body { overflow: hidden; }
 .preloader { position: fixed; z-index: 200; inset: 0; display: grid; place-items: center; overflow: hidden; background: #090909; color: var(--text); opacity: 0; visibility: hidden; pointer-events: none; }
@@ -107,6 +121,10 @@ h2 { font-size: clamp(36px, 3.8vw, 56px); font-weight: 500; }
 /* Open, light sections follow the visual rhythm of the reference. */
 .flight-intro, .founders, .pathways, .premium-feature, .detail-overview, .detail-includes { color: var(--text); background: var(--paper); }
 .flight-intro { position: relative; overflow: hidden; padding: 125px 0 95px; }
+.flight-divider { position: absolute; z-index: 5; top: -48px; left: 0; width: 100%; height: 108px; pointer-events: none; }
+.flight-route { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.flight-route__path { fill: none; stroke: var(--gold); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 4 10; opacity: .78; vector-effect: non-scaling-stroke; }
+.scroll-plane { position: absolute; top: 0; left: 0; width: 42px; height: 42px; overflow: visible; fill: var(--gold-light); filter: drop-shadow(0 2px 7px rgba(221,177,107,.45)); will-change: transform; }
 .flight-grid { display: grid; grid-template-columns: minmax(0,.94fr) minmax(0,1.06fr); gap: 5%; align-items: center; min-height: 540px; }
 .flight-copy { position: relative; z-index: 2; }
 .flight-copy h2 { max-width: 620px; margin: 25px 0 26px; }
@@ -115,7 +133,7 @@ h2 { font-size: clamp(36px, 3.8vw, 56px); font-weight: 500; }
 .flight-art { position: relative; min-height: 480px; overflow: hidden; border: 1px solid rgba(255,255,255,.14); border-radius: 22px; background: #211f1c; box-shadow: 0 26px 60px rgba(0,0,0,.28); }
 .flight-art::after { position: absolute; inset: 45% 0 0; content: ''; background: linear-gradient(transparent,rgba(0,0,0,.58)); pointer-events: none; }
 .flight-photo { position: absolute; inset: -3% 0 0; width: 100%; height: 106%; object-fit: cover; object-position: center; }
-.founders { padding: 105px 0 125px; background: #171716; }
+.founders { position: relative; padding: 105px 0 125px; background: #171716; }
 .founders-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.9fr); gap: 9%; align-items: center; }
 .founders-image { position: relative; height: 580px; overflow: hidden; border-radius: 22px; background: #d7d2c6; }
 .founders-image img { height: 100%; object-fit: cover; object-position: center 29%; }

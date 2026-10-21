@@ -1,4 +1,4 @@
-import { products, productHref, contactHref, whatsapp } from './data.js?v=f8854ea612';
+import { products, productHref, contactHref, whatsapp } from './data.js?v=61b1fe4373';
 
 const root = document.querySelector('#app');
 const slug = location.pathname.match(/^\/produtos\/([^/]+)\/?$/)?.[1];
@@ -17,6 +17,9 @@ const productPhotos = {
   'o-ceu-e-o-limite': 'fundadores-encontro.webp',
 };
 const photo = item => '/assets/' + (productPhotos[item.slug] || 'fundadores-retrato.webp');
+function flightDivider() {
+  return `<div class="flight-divider" aria-hidden="true"><svg class="flight-route" viewBox="0 0 1000 120" preserveAspectRatio="none"><path class="flight-route__path" d="M 64 74 C 205 18, 280 110, 420 66 S 650 18, 780 61 S 880 98, 936 42" /></svg><svg class="scroll-plane" viewBox="0 0 42 42"><path d="M21 2.4c-.95 0-1.7.76-1.7 1.7v9.15L5.2 20.7v3.1l14.1-3.3v8.8l-4.4 3.05v2.45l6.1-1.55 6.1 1.55v-2.45l-4.4-3.05v-8.8l14.1 3.3v-3.1L22.7 13.25V4.1c0-.94-.75-1.7-1.7-1.7Z"/></svg></div>`;
+}
 
 function header() {
   return `<header class="header-shell" id="topo"><div class="site-header">
@@ -40,9 +43,9 @@ function home() {
   return `${header()}<main>
     <section class="sky-hero" aria-labelledby="hero-title"><div class="sky-bg sky-bg-home" aria-hidden="true"></div><div class="container hero-grid"><div class="hero-copy"><h1 class="intro-item" id="hero-title">O mundo fica mais perto <em>com as milhas certas.</em></h1><p class="intro-item">Cursos, consultoria e oportunidades para transformar conhecimento sobre milhas em novas possibilidades de viagem.</p><div class="hero-actions intro-item"><a class="button button-gold" href="#produtos">Conhecer os produtos ${arrow}</a><a class="button button-glass" href="#sobre">Conheça a Patos de Milhas <span aria-hidden="true">↓</span></a></div></div></div></section>
 
-    <section class="flight-intro" id="sobre"><div class="container flight-grid"><div class="flight-copy reveal" data-motion="left"><span class="pill pill-light"><span class="pill-icon" aria-hidden="true">✈</span> UMA NOVA FORMA DE VIAJAR</span><h2>O próximo destino começa <em>muito antes do embarque.</em></h2><p>Somos Diego e Francielle, pais de duas filhas e amantes de viagens. Na Patos de Milhas, compartilhamos conhecimento por meio de cursos, consultoria, gestão de milhas e grupos de oportunidades.</p><a class="button button-dark" href="#caminhos">Descubra seu caminho ${arrow}</a></div><div class="flight-art" aria-hidden="true"><img class="flight-photo" src="/assets/aeroporto-pexels-kelly.webp" alt=""></div></div></section>
+    <section class="flight-intro" id="sobre">${flightDivider()}<div class="container flight-grid"><div class="flight-copy reveal" data-motion="left"><span class="pill pill-light"><span class="pill-icon" aria-hidden="true">✈</span> UMA NOVA FORMA DE VIAJAR</span><h2>O próximo destino começa <em>muito antes do embarque.</em></h2><p>Somos Diego e Francielle, pais de duas filhas e amantes de viagens. Na Patos de Milhas, compartilhamos conhecimento por meio de cursos, consultoria, gestão de milhas e grupos de oportunidades.</p><a class="button button-dark" href="#caminhos">Descubra seu caminho ${arrow}</a></div><div class="flight-art" aria-hidden="true"><img class="flight-photo" src="/assets/aeroporto-pexels-kelly.webp" alt=""></div></div></section>
 
-    <section class="founders"><div class="container founders-grid"><div class="founders-image reveal" data-motion="left"><img src="/assets/fundadores-mala.webp" alt="Diego e Francielle juntos em uma viagem" loading="lazy" decoding="async"><span>DIEGO & FRANCIELLE · PATOS DE MILHAS</span></div><div class="founders-copy reveal" data-motion="right"><span class="pill pill-light">QUEM SOMOS</span><h2>Experiência compartilhada. <em>Mais possibilidades para você.</em></h2><p>Conheça os caminhos que criamos para quem quer aprender, planejar viagens ou contar com acompanhamento no universo das milhas.</p><a class="text-action" href="#produtos">Explorar cursos e serviços ${arrow}</a></div></div></section>
+    <section class="founders">${flightDivider()}<div class="container founders-grid"><div class="founders-image reveal" data-motion="left"><img src="/assets/fundadores-mala.webp" alt="Diego e Francielle juntos em uma viagem" loading="lazy" decoding="async"><span>DIEGO & FRANCIELLE · PATOS DE MILHAS</span></div><div class="founders-copy reveal" data-motion="right"><span class="pill pill-light">QUEM SOMOS</span><h2>Experiência compartilhada. <em>Mais possibilidades para você.</em></h2><p>Conheça os caminhos que criamos para quem quer aprender, planejar viagens ou contar com acompanhamento no universo das milhas.</p><a class="text-action" href="#produtos">Explorar cursos e serviços ${arrow}</a></div></div></section>
 
     <section class="pathways" id="caminhos"><div class="container"><div class="section-heading reveal"><span class="pill pill-light">SIMPLES DE COMEÇAR</span><h2>Escolha a forma de <em>seguir viagem.</em></h2><p>Há diferentes maneiras de aproveitar o universo das milhas. Encontre a que faz sentido para o seu momento.</p></div><div class="pathway-grid"><a class="pathway reveal" href="#produtos"><span>01 / APRENDER</span><div class="path-icon" aria-hidden="true">↗</div><h3>Cursos</h3><p>Aulas gravadas e experiências presenciais para estudar e aplicar o conhecimento.</p><strong>Ver cursos ↗</strong></a><a class="pathway reveal" href="/produtos/consultoria-executiva-premium/"><span>02 / TER ACOMPANHAMENTO</span><div class="path-icon" aria-hidden="true">✧</div><h3>Consultoria e gestão</h3><p>Orientação em grupo ou gestão das suas milhas, conforme a forma de apoio que você procura.</p><strong>Conhecer opções ↗</strong></a><a class="pathway reveal" href="#produtos"><span>03 / ACOMPANHAR</span><div class="path-icon" aria-hidden="true">✈</div><h3>Grupos VIP</h3><p>Informações selecionadas e oportunidades para acompanhar no seu dia a dia.</p><strong>Ver grupos ↗</strong></a></div></div></section>
 
@@ -140,16 +143,59 @@ if (!reducedMotion && window.gsap && window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
   const compact = matchMedia('(max-width: 800px), (pointer: coarse)').matches;
   gsap.from('.intro-item', { autoAlpha: 0, y: 24, duration: .7, stagger: .08, ease: 'power2.out', delay: .04 });
-  document.querySelectorAll('.reveal').forEach(el => {
-    const x = compact ? 0 : el.dataset.motion === 'left' ? -28 : el.dataset.motion === 'right' ? 28 : 0;
-    gsap.fromTo(el, { autoAlpha: 0, x, y: 22 }, { autoAlpha: 1, x: 0, y: 0, duration: .65, ease: 'power2.out', clearProps: 'transform,opacity,visibility', scrollTrigger: { trigger: el, start: 'top 97%', once: true } });
+  document.querySelectorAll('.reveal:not(.product-card)').forEach(el => {
+    const x = compact ? 0 : el.dataset.motion === 'left' ? -26 : el.dataset.motion === 'right' ? 26 : 0;
+    gsap.fromTo(el, { autoAlpha: .18, x, y: 30 }, { autoAlpha: 1, x: 0, y: 0, ease: 'none', scrollTrigger: { trigger: el, start: 'top 94%', end: 'top 62%', scrub: .55 } });
   });
+  const cards = document.querySelector('.product-grid');
+  if (cards) gsap.fromTo(cards.querySelectorAll('.product-card'), { autoAlpha: .35, y: 28 }, { autoAlpha: 1, y: 0, ease: 'none', stagger: .08, scrollTrigger: { trigger: cards, start: 'top 88%', end: 'top 55%', scrub: .5 } });
+  const progress = document.querySelector('.scroll-progress span');
+  if (progress) ScrollTrigger.create({ start: 0, end: 'max', onUpdate: self => gsap.set(progress, { scaleX: self.progress }) });
+  document.querySelectorAll('.flight-divider').forEach(divider => {
+    const path = divider.querySelector('.flight-route__path');
+    const plane = divider.querySelector('.scroll-plane');
+    if (!path || !plane) return;
+    const length = path.getTotalLength();
+    const pointAt = distance => {
+      const point = path.getPointAtLength(distance);
+      const matrix = path.getScreenCTM();
+      return new DOMPoint(point.x, point.y).matrixTransform(matrix);
+    };
+    const placePlane = progress => {
+      const distance = length * progress;
+      const point = pointAt(distance);
+      const before = pointAt(Math.max(0, distance - 2));
+      const after = pointAt(Math.min(length, distance + 2));
+      const bounds = divider.getBoundingClientRect();
+      const angle = Math.atan2(after.y - before.y, after.x - before.x) * 180 / Math.PI;
+      gsap.set(plane, { x: point.x - bounds.left - 21, y: point.y - bounds.top - 21, rotation: angle + 90 });
+    };
+    placePlane(0);
+    ScrollTrigger.create({ trigger: divider, start: 'top bottom', end: 'bottom top', scrub: .45, invalidateOnRefresh: true, onUpdate: self => placePlane(self.progress), onRefresh: self => placePlane(self.progress) });
+  });
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const cursor = document.createElement('div');
+    cursor.className = 'custom-cursor';
+    cursor.setAttribute('aria-hidden', 'true');
+    cursor.innerHTML = '<span class="custom-cursor__ring"></span><span class="custom-cursor__dot"></span>';
+    document.body.append(cursor);
+    document.documentElement.classList.add('has-custom-cursor');
+    const moveX = gsap.quickTo(cursor, 'x', { duration: .16, ease: 'power3.out' });
+    const moveY = gsap.quickTo(cursor, 'y', { duration: .16, ease: 'power3.out' });
+    window.addEventListener('pointermove', event => {
+      moveX(event.clientX - 18);
+      moveY(event.clientY - 18);
+      cursor.classList.add('is-visible');
+    }, { passive: true });
+    document.addEventListener('pointerover', event => cursor.classList.toggle('is-active', Boolean(event.target.closest?.('a,button,[role="button"]'))));
+    document.addEventListener('pointerdown', () => cursor.classList.add('is-pressed'));
+    document.addEventListener('pointerup', () => cursor.classList.remove('is-pressed'));
+    document.addEventListener('pointerout', event => { if (!event.relatedTarget) cursor.classList.remove('is-visible', 'is-active'); });
+  }
   if (!compact) {
-    const homeHero = document.querySelector('.sky-hero');
-    if (homeHero) {
-    }
     const flight = document.querySelector('.flight-intro');
-    if (flight) gsap.fromTo('.flight-photo', { yPercent: 0 }, { yPercent: -7, ease: 'none', scrollTrigger: { trigger: flight, start: 'top bottom', end: 'bottom top', scrub: 1 } });
+    if (flight) gsap.fromTo('.flight-photo', { yPercent: 3, scale: 1.08 }, { yPercent: -4, scale: 1, ease: 'none', scrollTrigger: { trigger: flight, start: 'top bottom', end: 'bottom top', scrub: 1 } });
+    document.querySelectorAll('.founders-image img, .premium-photo > img').forEach(image => gsap.fromTo(image, { yPercent: 4, scale: 1.08 }, { yPercent: -4, scale: 1, ease: 'none', scrollTrigger: { trigger: image.parentElement, start: 'top bottom', end: 'bottom top', scrub: .8 } }));
     document.querySelectorAll('.product-cloud').forEach((cloud, index) => gsap.to(cloud, { xPercent: index ? 12 : -12, yPercent: index ? 10 : -8, ease: 'none', scrollTrigger: { trigger: '.products-sky', start: 'top bottom', end: 'bottom top', scrub: 1 } }));
   }
   window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
