@@ -1,4 +1,4 @@
-import { products, productHref, contactHref, whatsapp } from './data.js?v=40fd155489';
+import { products, productHref, contactHref, whatsapp } from './data.js?v=94e6ecae3e';
 
 const root = document.querySelector('#app');
 const slug = location.pathname.match(/^\/produtos\/([^/]+)\/?$/)?.[1];
@@ -37,6 +37,18 @@ function card(item, index) {
   return `<article class="product-card reveal" data-group="${item.group}"><a href="${productHref(item)}" aria-label="Conhecer ${item.title}"><div class="product-photo"><img src="${photo(item)}" alt="" loading="lazy" decoding="async"><span>${String(index + 1).padStart(2, '0')} / ${item.type}</span></div><div class="product-info"><h3>${item.title}</h3><p>${item.summary}</p><div class="product-bottom"><span>${item.format}</span><strong>Conhecer ${arrow}</strong></div></div></a></article>`;
 }
 
+const testimonials = [
+  { name: 'Aline Estefane', label: 'Aluna dos cursos', quote: 'Indico a Patos de Milhas de olhos fechados. Um dos melhores investimentos que já fiz. Diego e Francielle são extremamente atenciosos e competentes, transmitem confiança e conhecimento, além de oferecer todo o suporte necessário.' },
+  { name: 'Chrystian & Gabriela', label: 'Alunos da mentoria', quote: 'Após alguns meses conseguimos dobrar a nossa pontuação que gastamos 2 anos para adquirir. Acumular milhas vai muito além de ter um bom cartão: é saber a hora certa de fazer as compras e aproveitar as promoções bonificadas.' },
+  { name: 'Layze Melo', label: 'Aluna do curso de milhas', quote: 'A Patos de Milhas me proporcionou uma experiência diferente, desmistificou essa crença e me ensinou de uma forma descomplicada o amplo mundo das milhas e os benefícios que ele pode me proporcionar.' },
+  { name: 'André, Poliana & Laura', label: 'Alunos dos cursos', quote: 'Em menos de duas semanas, por intermédio dos cursos, já foi possível começarmos a emitir passagens com condições muito abaixo das tabelas de mercado, podendo chegar a custo zero.' },
+  { name: 'Bruna', label: 'Aluna do curso de milhas', quote: 'Fiz o curso em outubro e, de verdade, foi o melhor investimento que fiz na vida! O suporte no grupo é extraordinário: sempre conectados, respondendo com agilidade e nos atualizando de tudo.' },
+];
+
+function testimonialCard(item) {
+  return `<article class="testimonial-card"><span class="testimonial-mark" aria-hidden="true">“</span><blockquote>${item.quote}</blockquote><div class="testimonial-author"><span class="testimonial-avatar" aria-hidden="true">${item.name.split(/[ &]/).filter(Boolean).map(part => part[0]).slice(0, 2).join('')}</span><span><strong>${item.name}</strong><small>${item.label}</small></span></div><span class="testimonial-stars" aria-label="5 de 5 estrelas">★★★★★</span></article>`;
+}
+
 function home() {
   document.title = 'Patos de Milhas | Cursos, consultoria e milhas';
   document.querySelector('meta[name="description"]').content = 'Conheça Diego e Francielle, os cursos, a consultoria e os grupos da Patos de Milhas.';
@@ -46,6 +58,8 @@ function home() {
     <section class="flight-intro" id="sobre"><div class="container flight-grid"><div class="flight-copy reveal" data-motion="left"><span class="pill pill-light"><span class="pill-icon" aria-hidden="true">✈</span> UMA NOVA FORMA DE VIAJAR</span><h2>O próximo destino começa <em>muito antes do embarque.</em></h2><p>Somos Diego e Francielle, pais de duas filhas e amantes de viagens. Na Patos de Milhas, compartilhamos conhecimento por meio de cursos, consultoria, gestão de milhas e grupos de oportunidades.</p><a class="button button-dark" href="#caminhos">Descubra seu caminho ${arrow}</a></div><div class="flight-art" aria-hidden="true"><img class="flight-photo" src="/assets/aeroporto-pexels-kelly.webp" alt=""></div></div></section>
 
     <section class="founders">${flightDivider()}<div class="container founders-grid"><div class="founders-image reveal" data-motion="left"><img src="/assets/fundadores-mala.webp" alt="Diego e Francielle juntos em uma viagem" loading="lazy" decoding="async"><span>DIEGO & FRANCIELLE · PATOS DE MILHAS</span></div><div class="founders-copy reveal" data-motion="right"><span class="pill pill-light">QUEM SOMOS</span><h2>Experiência compartilhada. <em>Mais possibilidades para você.</em></h2><p>Conheça os caminhos que criamos para quem quer aprender, planejar viagens ou contar com acompanhamento no universo das milhas.</p><a class="text-action" href="#produtos">Explorar cursos e serviços ${arrow}</a></div></div></section>
+
+    <section class="testimonials" aria-labelledby="testimonials-title"><div class="container testimonials-heading"><span class="pill pill-light">QUEM VIAJOU COM A GENTE</span><h2 id="testimonials-title">Histórias que <em>inspiram novas viagens.</em></h2><p>Palavras de quem já começou a aproveitar melhor o universo das milhas.</p></div><div class="testimonial-marquee" role="region" aria-label="Depoimentos de alunos. A faixa se move continuamente; passe o cursor ou foque um card para pausar."><div class="testimonial-track"><div class="testimonial-set">${testimonials.map(testimonialCard).join('')}</div><div class="testimonial-set" aria-hidden="true">${testimonials.map(testimonialCard).join('')}</div></div></div></section>
 
     <section class="pathways" id="caminhos"><div class="container"><div class="section-heading reveal"><span class="pill pill-light">SIMPLES DE COMEÇAR</span><h2>Escolha a forma de <em>seguir viagem.</em></h2><p>Há diferentes maneiras de aproveitar o universo das milhas. Encontre a que faz sentido para o seu momento.</p></div><div class="pathway-grid"><a class="pathway reveal" href="#produtos"><span>01 / APRENDER</span><div class="path-icon" aria-hidden="true">↗</div><h3>Cursos</h3><p>Aulas gravadas e experiências presenciais para estudar e aplicar o conhecimento.</p><strong>Ver cursos ↗</strong></a><a class="pathway reveal" href="/produtos/consultoria-executiva-premium/"><span>02 / TER ACOMPANHAMENTO</span><div class="path-icon" aria-hidden="true">✧</div><h3>Consultoria e gestão</h3><p>Orientação em grupo ou gestão das suas milhas, conforme a forma de apoio que você procura.</p><strong>Conhecer opções ↗</strong></a><a class="pathway reveal" href="#produtos"><span>03 / ACOMPANHAR</span><div class="path-icon" aria-hidden="true">✈</div><h3>Grupos VIP</h3><p>Informações selecionadas e oportunidades para acompanhar no seu dia a dia.</p><strong>Ver grupos ↗</strong></a></div></div></section>
 
