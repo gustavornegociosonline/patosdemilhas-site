@@ -19,6 +19,9 @@ const publicAssets = [
   'nuvem-1-1024x506.webp', 'nuvem-1024x635.webp',
   'mascote-patos-de-milhas.webp', 'aeroporto-pexels-kelly.webp',
   'hero-casal-aeroporto.webp',
+  'travel-experiencia.webp', 'curso-arte-milhas.webp',
+  'curso-all-accor.webp', 'curso-alem-das-milhas.webp',
+  'curso-ceu-limite.webp',
   'gsap.min.js', 'ScrollTrigger.min.js', 'lenis.min.js',
 ];
 for (const file of publicAssets) {

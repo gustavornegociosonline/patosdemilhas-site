@@ -6,15 +6,15 @@ const product = products.find(item => item.slug === slug);
 const arrow = '<span aria-hidden="true">↗</span>';
 const contact = whatsapp + '?text=' + encodeURIComponent('Olá! Vim pelo site da Patos de Milhas e gostaria de conhecer os produtos.');
 const productPhotos = {
-  'arte-das-milhas': 'fundadores-encontro.webp',
+  'arte-das-milhas': 'curso-arte-milhas.webp',
   'consultoria-executiva-premium': 'fundadores-consultoria.webp',
   'renovacao-consultoria': 'fundadores-vinho.webp',
   'gestao-de-milhas': 'fundadores-mala.webp',
-  'all-accor': 'fundadores-cafe.webp',
+  'all-accor': 'curso-all-accor.webp',
   'alerta-de-emissoes': 'fundadores-cidade.webp',
   'milhas-em-primeira-mao': 'fundadores-cafe.webp',
-  'alem-das-milhas': 'fundadores-evento.webp',
-  'o-ceu-e-o-limite': 'fundadores-encontro.webp',
+  'alem-das-milhas': 'curso-alem-das-milhas.webp',
+  'o-ceu-e-o-limite': 'curso-ceu-limite.webp',
 };
 const photo = item => '/assets/' + (productPhotos[item.slug] || 'fundadores-retrato.webp');
 function flightDivider() {
@@ -57,7 +57,7 @@ function home() {
 
     <section class="flight-intro" id="sobre"><div class="container flight-grid"><div class="flight-copy reveal" data-motion="left"><span class="pill pill-light"><span class="pill-icon" aria-hidden="true">✈</span> UMA NOVA FORMA DE VIAJAR</span><h2>O próximo destino começa <em>muito antes do embarque.</em></h2><p>Somos Diego e Francielle, pais de duas filhas e amantes de viagens. Na Patos de Milhas, compartilhamos conhecimento por meio de cursos, consultoria, gestão de milhas e grupos de oportunidades.</p><a class="button button-dark" href="#caminhos">Descubra seu caminho ${arrow}</a></div><div class="flight-art" aria-hidden="true"><img class="flight-photo" src="/assets/aeroporto-pexels-kelly.webp" alt=""></div></div></section>
 
-    <section class="founders">${flightDivider()}<div class="container founders-grid"><div class="founders-image reveal" data-motion="left"><img src="/assets/fundadores-mala.webp" alt="Diego e Francielle juntos em uma viagem" loading="lazy" decoding="async"><span>DIEGO & FRANCIELLE · PATOS DE MILHAS</span></div><div class="founders-copy reveal" data-motion="right"><span class="pill pill-light">QUEM SOMOS</span><h2>Experiência compartilhada. <em>Mais possibilidades para você.</em></h2><p>Conheça os caminhos que criamos para quem quer aprender, planejar viagens ou contar com acompanhamento no universo das milhas.</p><a class="text-action" href="#produtos">Explorar cursos e serviços ${arrow}</a></div></div></section>
+    <section class="founders">${flightDivider()}<div class="container founders-grid"><div class="founders-image reveal" data-motion="left"><img src="/assets/travel-experiencia.webp" alt="Dois viajantes seguindo juntos pelo aeroporto em direção ao embarque" loading="lazy" decoding="async"><span>MAIS POSSIBILIDADES PARA VIAJAR</span></div><div class="founders-copy reveal" data-motion="right"><span class="pill pill-light">QUEM SOMOS</span><h2>Experiência compartilhada. <em>Mais possibilidades para você.</em></h2><p>Conheça os caminhos que criamos para quem quer aprender, planejar viagens ou contar com acompanhamento no universo das milhas.</p><a class="text-action" href="#produtos">Explorar cursos e serviços ${arrow}</a></div></div></section>
 
     <section class="testimonials" aria-labelledby="testimonials-title"><div class="container testimonials-heading"><span class="pill pill-light">QUEM VIAJOU COM A GENTE</span><h2 id="testimonials-title">Histórias que <em>inspiram novas viagens.</em></h2><p>Palavras de quem já começou a aproveitar melhor o universo das milhas.</p></div><div class="testimonial-marquee" role="region" aria-label="Depoimentos de alunos. A faixa se move continuamente; passe o cursor ou foque um card para pausar."><div class="testimonial-track"><div class="testimonial-set">${testimonials.map(testimonialCard).join('')}</div><div class="testimonial-set" aria-hidden="true">${testimonials.map(testimonialCard).join('')}</div></div></div></section>
 
