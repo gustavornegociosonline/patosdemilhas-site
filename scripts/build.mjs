@@ -18,6 +18,7 @@ const publicAssets = [
   'container-5-1024x588.webp', 'hero-1-scaled.webp',
   'nuvem-1-1024x506.webp', 'nuvem-1024x635.webp',
   'mascote-patos-de-milhas.webp', 'aeroporto-pexels-kelly.webp',
+  'hero-casal-aeroporto.webp',
   'gsap.min.js', 'ScrollTrigger.min.js', 'lenis.min.js',
 ];
 for (const file of publicAssets) {
