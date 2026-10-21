@@ -68,6 +68,48 @@ function detail(item) {
 root.innerHTML = product ? detail(product) : home();
 const menuButton = document.querySelector('.menu-toggle');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pageRoot = document.documentElement;
+const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+const pageLoaded = document.readyState === 'complete'
+  ? Promise.resolve()
+  : new Promise(resolve => window.addEventListener('load', resolve, { once: true }));
+
+if (reducedMotion) {
+  pageRoot.classList.remove('is-preloading', 'incoming-transition');
+} else if (pageRoot.classList.contains('incoming-transition')) {
+  Promise.race([pageLoaded, wait(1800)]).then(() => {
+    pageRoot.classList.add('is-entering');
+    setTimeout(() => pageRoot.classList.remove('incoming-transition', 'is-entering'), 1050);
+  });
+} else {
+  Promise.all([wait(1250), Promise.race([pageLoaded, wait(2600)])]).then(() => {
+    pageRoot.classList.add('is-ready');
+    setTimeout(() => pageRoot.classList.remove('is-preloading', 'is-ready'), 450);
+  });
+}
+
+let navigating = false;
+document.addEventListener('click', event => {
+  if (reducedMotion || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const link = event.target.closest?.('a[href]');
+  if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
+  const destination = new URL(link.href, location.href);
+  if (destination.origin !== location.origin || !/^https?:$/.test(destination.protocol)) return;
+  if (destination.pathname === location.pathname && destination.search === location.search) return;
+  event.preventDefault();
+  if (navigating) return;
+  navigating = true;
+  try { sessionStorage.setItem('patos:page-transition', '1'); } catch (_) {}
+  pageRoot.classList.add('is-transitioning');
+  lenis?.stop();
+  setTimeout(() => location.assign(destination.href), 990);
+});
+window.addEventListener('pageshow', event => {
+  if (!event.persisted) return;
+  pageRoot.classList.remove('is-transitioning', 'incoming-transition', 'is-entering', 'is-preloading', 'is-ready');
+  navigating = false;
+  lenis?.start();
+});
 let lenis;
 if (!reducedMotion && window.Lenis && window.gsap && window.ScrollTrigger) {
   lenis = new Lenis({ duration: 1.05, anchors: true, smoothWheel: true });

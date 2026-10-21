@@ -25,6 +25,31 @@ img { display: block; max-width: 100%; width: 100%; }
 h1, h2, h3, p { margin-top: 0; }
 ::selection { background: var(--gold); color: var(--ink); }
 :focus-visible { outline: 2px solid var(--gold-light); outline-offset: 4px; }
+/* The first visit opens with a short flight; subsequent pages use a nine-bar wave. */
+.is-preloading body, .incoming-transition body { overflow: hidden; }
+.preloader { position: fixed; z-index: 200; inset: 0; display: grid; place-items: center; overflow: hidden; background: radial-gradient(circle at 52% 48%,#24475b 0%,#142c3d 44%,#0b1b28 100%); color: var(--text); opacity: 0; visibility: hidden; pointer-events: none; }
+.preloader::before { content: ''; position: absolute; inset: 0; background: url('/assets/hero-1-scaled.webp') center 50% / cover; opacity: .11; }
+.is-preloading .preloader { opacity: 1; visibility: visible; pointer-events: auto; }
+.is-preloading.is-ready .preloader { opacity: 0; transition: opacity .42s ease; }
+.preloader__brand { position: relative; z-index: 2; margin-top: -82px; color: var(--gold); font: 800 clamp(46px,8vw,100px)/.82 var(--display); letter-spacing: .045em; text-align: center; text-shadow: 0 12px 28px rgba(0,0,0,.16); }
+.preloader__brand span { color: #fff; }
+.preloader__flight { position: absolute; z-index: 3; top: 61%; left: 0; width: 100%; height: 230px; transform: translateY(-50%); pointer-events: none; }
+.preloader__flight img { position: absolute; top: 0; left: 0; width: clamp(220px,31vw,440px); max-width: none; transform: translate3d(-120%,18px,0) rotate(-7deg); filter: drop-shadow(0 24px 25px rgba(0,0,0,.32)); animation: preloader-flight 1.35s cubic-bezier(.22,.61,.4,1) .05s both; }
+.preloader__trail { position: absolute; top: 55%; left: -100%; width: 100%; height: 1px; background: linear-gradient(90deg,transparent,rgba(240,211,159,.15),rgba(240,211,159,.68)); box-shadow: 0 0 13px rgba(240,211,159,.45); animation: preloader-trail 1.35s cubic-bezier(.22,.61,.4,1) .05s both; }
+.preloader__caption { position: absolute; z-index: 2; bottom: clamp(32px,7vh,80px); left: 0; right: 0; text-align: center; color: #dce5e8; font-size: 11px; font-weight: 700; letter-spacing: .19em; }
+.preloader__caption span { margin-left: 10px; color: var(--gold); }
+@keyframes preloader-flight { 0% { transform: translate3d(-120%,18px,0) rotate(-7deg); } 100% { transform: translate3d(calc(100vw + 20px),-25px,0) rotate(-7deg); } }
+@keyframes preloader-trail { 0% { transform: translateX(0); } 100% { transform: translateX(230vw); } }
+.page-transition { position: fixed; z-index: 210; inset: 0; display: grid; grid-template-columns: repeat(9,minmax(0,1fr)); visibility: hidden; pointer-events: none; }
+.page-transition span { display: block; height: 100%; background: #112b3c; transform: scaleY(0); transform-origin: bottom; will-change: transform; }
+.page-transition span:nth-child(3n+2) { background: #17364a; }
+.page-transition span:nth-child(3n) { background: #1e4054; }
+.is-transitioning .page-transition, .incoming-transition .page-transition { visibility: visible; pointer-events: auto; }
+.is-transitioning .page-transition span { animation: wave-cover .55s cubic-bezier(.7,0,.25,1) calc(var(--i) * 45ms) both; }
+.incoming-transition .page-transition span { transform: scaleY(1); }
+.incoming-transition.is-entering .page-transition span { transform-origin: top; animation: wave-uncover .58s cubic-bezier(.76,0,.26,1) calc(var(--i) * 45ms) both; }
+@keyframes wave-cover { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes wave-uncover { from { transform: scaleY(1); } to { transform: scaleY(0); } }
 .container { width: min(calc(100% - 96px), 1320px); margin-inline: auto; }
 .pill { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px; border: 1px solid rgba(255,255,255,.32); border-radius: 99px; background: rgba(255,255,255,.08); backdrop-filter: blur(8px); font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
 .pill-icon { font-size: 16px; line-height: 1; color: var(--gold); }
@@ -307,4 +332,5 @@ h2 { font-size: clamp(42px, 4.7vw, 69px); font-weight: 500; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  .preloader, .page-transition { display: none !important; }
 }
