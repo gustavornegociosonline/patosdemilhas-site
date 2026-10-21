@@ -6,17 +6,17 @@ const product = products.find(item => item.slug === slug);
 const arrow = '<span aria-hidden="true">↗</span>';
 const contact = whatsapp + '?text=' + encodeURIComponent('Olá! Vim pelo site da Patos de Milhas e gostaria de conhecer os produtos.');
 const productPhotos = {
-  'arte-das-milhas': 'coliseu.jpeg',
-  'consultoria-executiva-premium': 'fundadores-paris.jpg',
-  'renovacao-consultoria': 'coliseu.jpeg',
-  'gestao-de-milhas': 'fundadores-paris.jpg',
-  'all-accor': 'fundadores-paris.jpg',
-  'alerta-de-emissoes': 'coliseu.jpeg',
-  'milhas-em-primeira-mao': 'noronha.jpeg',
-  'alem-das-milhas': 'fundadores-paris.jpg',
-  'o-ceu-e-o-limite': 'noronha.jpeg',
+  'arte-das-milhas': 'fundadores-encontro.webp',
+  'consultoria-executiva-premium': 'fundadores-consultoria.webp',
+  'renovacao-consultoria': 'fundadores-vinho.webp',
+  'gestao-de-milhas': 'fundadores-mala.webp',
+  'all-accor': 'fundadores-cafe.webp',
+  'alerta-de-emissoes': 'fundadores-cidade.webp',
+  'milhas-em-primeira-mao': 'fundadores-cafe.webp',
+  'alem-das-milhas': 'fundadores-evento.webp',
+  'o-ceu-e-o-limite': 'fundadores-encontro.webp',
 };
-const detailPhoto = item => '/assets/' + (productPhotos[item.slug] || 'fundadores-paris.jpg');
+const detailPhoto = item => '/assets/' + (productPhotos[item.slug] || 'fundadores-retrato.webp');
 
 function header() {
   return `<header class="header-shell" id="topo"><div class="site-header">
@@ -37,12 +37,11 @@ function footer() {
 }
 
 function card(item, index) {
-  const legacy = item.source === 'Landing page atual';
   return `<article class="product-card reveal" data-group="${item.group}">
     <a class="product-card-link" href="${productHref(item)}" aria-label="Conhecer ${item.title}">
       <div class="card-top"><span class="card-index">${String(index + 1).padStart(2,'0')}</span><span class="card-type">${item.type}</span></div>
       <div class="card-body"><div class="card-rule"></div><h3>${item.title}</h3><p>${item.summary}</p></div>
-      <div class="card-bottom"><span>${legacy ? 'Da landing page atual' : item.format}</span><strong>Explorar ${arrow}</strong></div>
+      <div class="card-bottom"><span>${item.format}</span><strong>Explorar ${arrow}</strong></div>
     </a>
   </article>`;
 }
@@ -52,7 +51,7 @@ function home() {
   document.querySelector('meta[name="description"]').content = 'Conheça Diego e Francielle, os cursos, a consultoria e os grupos da Patos de Milhas.';
   return `${header()}<main>
     <section class="hero photo-section">
-      <div class="photo-layer"><img src="/assets/casal-louvre.jpeg" alt="" fetchpriority="high"></div>
+      <div class="photo-layer"><img src="/assets/fundadores-retrato.webp" alt="" fetchpriority="high" decoding="async"></div>
       <div class="container hero-content">
         <p class="eyebrow intro-item">PATOS DE MILHAS · CURSOS E CONSULTORIA</p>
         <h1 class="intro-item">Descubra o mundo <span>através das milhas.</span></h1>
@@ -63,7 +62,7 @@ function home() {
     </section>
 
     <section class="about photo-section" id="sobre">
-      <div class="photo-layer"><picture><source media="(max-width: 760px)" srcset="/assets/diego-francielle.jpg"><img src="/assets/coliseu.jpeg" alt="" loading="lazy"></picture></div>
+      <div class="photo-layer"><img src="/assets/fundadores-mala.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="container about-content">
         <span class="eyebrow reveal" data-motion="left">QUEM SOMOS</span>
         <h2 class="reveal" data-motion="left">Diego, Francielle<br>e a Patos de Milhas.</h2>
@@ -74,8 +73,8 @@ function home() {
     </section>
 
     <section class="offer-intro section-grid"><div class="container offer-intro-grid">
-      <div class="offer-mascot reveal"><img src="/assets/mascote-patos-de-milhas.png" alt="Mascote oficial da Patos de Milhas" loading="lazy"></div>
-      <div class="reveal"><span class="eyebrow">APRENDA · PLANEJE · ACOMPANHE</span><h2>Uma oferta para cada forma de viver as milhas.</h2><p>A apresentação da Patos de Milhas reúne cursos gravados e presenciais, consultoria, gestão de milhas e grupos VIP. Explore cada produto e veja o que ele inclui.</p><a class="button button-outline" href="#produtos">Explorar a vitrine ${arrow}</a></div>
+      <figure class="offer-photo reveal"><img src="/assets/fundadores-cafe.webp" alt="Diego e Francielle sentados à mesa durante uma viagem" loading="lazy" decoding="async"><figcaption>Diego e Francielle · Patos de Milhas</figcaption></figure>
+      <div class="reveal"><span class="eyebrow">APRENDA · PLANEJE · ACOMPANHE</span><h2>Seu caminho no universo das milhas.</h2><p>Aprenda no seu ritmo com os cursos, participe da consultoria, conte com a gestão de milhas ou acompanhe as oportunidades nos grupos VIP.</p><a class="button button-outline" href="#produtos">Explorar os produtos ${arrow}</a></div>
     </div></section>
 
     <section class="products section-grid" id="produtos"><div class="container">
@@ -89,13 +88,13 @@ function home() {
       <div class="product-grid">${products.map(card).join('')}</div>
     </div></section>
 
-    <section class="premium photo-section"><div class="photo-layer"><picture><source media="(max-width: 760px)" srcset="/assets/casal-torre-eiffel.jpeg"><img src="/assets/fundadores-paris.jpg" alt="" loading="lazy"></picture></div><div class="container premium-grid">
-      <div class="premium-copy reveal"><span class="eyebrow">CONSULTORIA EXECUTIVA PREMIUM</span><h2>Aprendizado guiado, suporte e troca de experiências.</h2><p>A consultoria apresentada pela Patos de Milhas reúne encontros online mensais em grupo, material didático e suporte no WhatsApp.</p><a class="button button-gold" href="/produtos/consultoria-executiva-premium/">Conhecer a consultoria ${arrow}</a></div>
-      <div class="premium-panel reveal" data-motion="right"><span>NA APRESENTAÇÃO</span><div><strong>01</strong><p>Encontro online e ao vivo todo mês, em grupo, com duração de 2 horas</p></div><div><strong>02</strong><p>Material Premium Didático</p></div><div><strong>03</strong><p>Suporte e consultoria online no grupo de WhatsApp</p></div></div>
+    <section class="premium photo-section"><div class="photo-layer"><img src="/assets/fundadores-consultoria.webp" alt="" loading="lazy" decoding="async"></div><div class="container premium-grid">
+      <div class="premium-copy reveal"><span class="eyebrow">CONSULTORIA EXECUTIVA PREMIUM</span><h2>Aprendizado guiado, suporte e troca de experiências.</h2><p>A consultoria reúne encontros online mensais em grupo, material didático e suporte no WhatsApp.</p><a class="button button-gold" href="/produtos/consultoria-executiva-premium/">Conhecer a consultoria ${arrow}</a></div>
+      <div class="premium-panel reveal" data-motion="right"><span>O QUE ESTÁ INCLUÍDO</span><div><strong>01</strong><p>Encontro online e ao vivo todo mês, em grupo, com duração de 2 horas</p></div><div><strong>02</strong><p>Material Premium Didático</p></div><div><strong>03</strong><p>Suporte e consultoria online no grupo de WhatsApp</p></div></div>
     </div></section>
 
     <section class="club section-grid" id="clube"><div class="container club-grid">
-      <div class="reveal"><span class="eyebrow">CLUBE DE VANTAGENS</span><h2>Um benefício da Consultoria Executiva Premium.</h2></div><div class="reveal"><p>Segundo a apresentação, alunos ativos da Consultoria Executiva Premium têm acesso ao Clube de Vantagens, uma rede de profissionais e estabelecimentos com descontos e consultorias especializadas.</p><a class="text-action" href="/produtos/consultoria-executiva-premium/">Conhecer a consultoria ${arrow}</a></div>
+      <div class="reveal"><span class="eyebrow">CLUBE DE VANTAGENS</span><h2>Um benefício da Consultoria Executiva Premium.</h2></div><div class="reveal"><p>Alunos ativos da Consultoria Executiva Premium têm acesso ao Clube de Vantagens, uma rede de profissionais e estabelecimentos com descontos e consultorias especializadas.</p><a class="text-action" href="/produtos/consultoria-executiva-premium/">Conhecer a consultoria ${arrow}</a></div>
     </div></section>
   </main>${footer()}${cursor()}`;
 }
@@ -106,7 +105,7 @@ function detail(item) {
   const action = item.checkout || contactHref(item);
   const actionText = item.checkout ? 'Acessar link de compra' : 'Solicitar link de compra';
   return `${header()}<main class="detail-main">
-    <section class="detail-hero photo-section"><div class="photo-layer"><img src="${detailPhoto(item)}" alt="" fetchpriority="high"></div><div class="container detail-hero-content">
+    <section class="detail-hero photo-section"><div class="photo-layer"><img src="${detailPhoto(item)}" alt="" fetchpriority="high" decoding="async"></div><div class="container detail-hero-content">
       <a class="back-link intro-item" href="/#produtos">← Voltar aos produtos</a>
       <span class="eyebrow intro-item">${item.type.toUpperCase()}</span>
       <h1 class="intro-item">${item.title}</h1>
@@ -129,7 +128,6 @@ if (!reducedMotion && window.Lenis && window.gsap && window.ScrollTrigger) {
   lenis = new Lenis({ duration: 1.08, anchors: true, smoothWheel: true });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add(time => lenis.raf(time * 1000));
-  gsap.ticker.lagSmoothing(0);
 }
 menuButton?.addEventListener('click', () => {
   const open = document.body.classList.toggle('menu-open');
@@ -153,26 +151,28 @@ document.querySelectorAll('.filter').forEach(button => button.addEventListener('
   if (window.ScrollTrigger) ScrollTrigger.refresh();
 }));
 
-if (!reducedMotion && window.gsap) {
+if (!reducedMotion && window.gsap && window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
+  const compactMotion = matchMedia('(max-width: 760px), (pointer: coarse)').matches;
   gsap.from('.intro-item', {
-    autoAlpha: 0, y: 24, filter: 'blur(6px)', duration: 0.7,
+    autoAlpha: 0, y: 24, ...(compactMotion ? {} : { filter: 'blur(6px)' }), duration: 0.7,
     stagger: 0.075, ease: 'power3.out', delay: 0.05, clearProps: 'filter'
   });
   document.querySelectorAll('.reveal').forEach((el, index) => {
     const direction = el.dataset.motion || (el.classList.contains('product-card') ? ['left', 'up', 'right'][index % 3] : ['up', 'left', 'right'][index % 3]);
+    const useBlur = !compactMotion && !el.classList.contains('product-card') && !el.classList.contains('include-row');
     const from = {
       autoAlpha: 0, x: direction === 'left' ? -28 : direction === 'right' ? 28 : 0,
       y: direction === 'down' ? -24 : direction === 'up' ? 24 : 0,
-      filter: 'blur(5px)'
+      ...(useBlur ? { filter: 'blur(5px)' } : {})
     };
     gsap.fromTo(el, from, {
-      autoAlpha: 1, x: 0, y: 0, filter: 'blur(0px)', duration: 0.5,
+      autoAlpha: 1, x: 0, y: 0, ...(useBlur ? { filter: 'blur(0px)' } : {}), duration: 0.5,
       ease: 'power3.out', clearProps: 'transform,filter,opacity,visibility',
       scrollTrigger: { trigger: el, start: 'top 105%', once: true }
     });
   });
-  document.querySelectorAll('.photo-section').forEach(section => {
+  if (!compactMotion) document.querySelectorAll('.photo-section').forEach(section => {
     const image = section.querySelector('.photo-layer img');
     if (!image) return;
     gsap.fromTo(image, { yPercent: -2, scale: 1.025 }, {
@@ -180,23 +180,23 @@ if (!reducedMotion && window.gsap) {
       scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: 1 }
     });
   });
-  if (document.querySelector('.hero-content')) {
+  if (!compactMotion && document.querySelector('.hero-content')) {
     gsap.to('.hero-content', {
       yPercent: -4, autoAlpha: 0.8, filter: 'blur(2px)', ease: 'none',
       scrollTrigger: { trigger: '.hero', start: 'bottom 75%', end: 'bottom top', scrub: 0.8 }
     });
   }
-  if (document.querySelector('.offer-intro h2')) {
+  if (!compactMotion && document.querySelector('.offer-intro h2')) {
     gsap.to('.offer-intro h2', {
       x: -26, ease: 'none',
       scrollTrigger: { trigger: '.offer-intro', start: 'bottom 85%', end: 'bottom top', scrub: 1 }
     });
-    gsap.to('.offer-mascot', {
-      x: 30, y: 12, ease: 'none',
+    gsap.to('.offer-photo', {
+      y: 12, ease: 'none',
       scrollTrigger: { trigger: '.offer-intro', start: 'bottom 85%', end: 'bottom top', scrub: 1 }
     });
   }
-  if (document.querySelector('.premium-panel')) {
+  if (!compactMotion && document.querySelector('.premium-panel')) {
     gsap.to('.premium-panel', {
       x: 28, y: 12, ease: 'none',
       scrollTrigger: { trigger: '.premium', start: 'bottom 85%', end: 'bottom top', scrub: 1 }
@@ -204,9 +204,15 @@ if (!reducedMotion && window.gsap) {
   }
   if (matchMedia('(pointer:fine)').matches) {
     const customCursor=document.querySelector('.cursor');
+    const moveDotX = gsap.quickTo('.cursor-dot', 'x', { duration: 0.1, ease: 'power2.out' });
+    const moveDotY = gsap.quickTo('.cursor-dot', 'y', { duration: 0.1, ease: 'power2.out' });
+    const moveRingX = gsap.quickTo('.cursor-ring', 'x', { duration: 0.28, ease: 'power2.out' });
+    const moveRingY = gsap.quickTo('.cursor-ring', 'y', { duration: 0.28, ease: 'power2.out' });
     document.addEventListener('mousemove',event=>{
-      gsap.to('.cursor-dot',{x:event.clientX,y:event.clientY,duration:0.1,ease:'power2.out'});
-      gsap.to('.cursor-ring',{x:event.clientX,y:event.clientY,duration:0.28,ease:'power2.out'});
+      moveDotX(event.clientX);
+      moveDotY(event.clientY);
+      moveRingX(event.clientX);
+      moveRingY(event.clientY);
       customCursor.classList.add('visible');
     });
     document.querySelectorAll('a,button').forEach(el=>{

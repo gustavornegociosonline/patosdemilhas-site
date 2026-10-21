@@ -16,4 +16,4 @@ O resultado fica em `dist/`. Cada produto tem uma rota em `dist/produtos/`.
 
 As descrições foram organizadas a partir da apresentação da marca e da landing page anterior. O curso **O Céu é o Limite** usa o checkout que já constava da página anterior. Os demais produtos direcionam ao WhatsApp oficial para confirmar disponibilidade, preço e matrícula. Atualize `src/data.js` quando a equipe fornecer os checkouts específicos e as condições definitivas.
 
-As fotos de Diego e Francielle foram obtidas da landing page anterior da Patos de Milhas. O front usa GSAP e ScrollTrigger distribuídos localmente em `src/assets/`.
+As fotos de Diego e Francielle desta revisão foram fornecidas pelo cliente e convertidas para WebP em `src/assets/`. O front usa GSAP e ScrollTrigger distribuídos localmente em `src/assets/`.
