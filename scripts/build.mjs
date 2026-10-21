@@ -14,6 +14,7 @@ const publicAssets = [
   'fundadores-consultoria.webp', 'fundadores-cafe.webp',
   'fundadores-cidade.webp', 'fundadores-encontro.webp',
   'fundadores-evento.webp', 'fundadores-vinho.webp',
+  'mascote-patos-de-milhas.webp',
   'gsap.min.js', 'ScrollTrigger.min.js', 'lenis.min.js',
 ];
 for (const file of publicAssets) {
