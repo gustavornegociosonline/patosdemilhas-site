@@ -1,4 +1,4 @@
-import { products, productHref, contactHref, whatsapp } from './data.js?v=c1849492ab';
+import { products, productHref, contactHref, whatsapp } from './data.js?v=75d57c6b58';
 
 const root = document.querySelector('#app');
 const slug = location.pathname.match(/^\/produtos\/([^/]+)\/?$/)?.[1];
@@ -20,7 +20,7 @@ const photo = item => '/assets/' + (productPhotos[item.slug] || 'fundadores-retr
 
 function header() {
   return `<header class="header-shell" id="topo"><div class="site-header">
-    <a class="brand" href="/" aria-label="Patos de Milhas, início"><strong>PATOS <span>DE</span> MILHAS</strong><small>MILHAS & AÉREAS</small></a>
+    <a class="brand" href="/" aria-label="Patos de Milhas, início"><img src="/assets/mascote-patos-de-milhas.webp" alt=""><strong>PATOS <span>DE</span> MILHAS</strong></a>
     <nav class="nav" aria-label="Navegação principal"><a href="/#sobre">Quem somos</a><a href="/#caminhos">Como funciona</a><a href="/#produtos">Cursos e serviços</a><a href="/#clube">Clube de Vantagens</a><a class="nav-cta" href="${contact}" target="_blank" rel="noopener">Fale com a equipe ${arrow}</a></nav>
     <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
   </div></header>`;
@@ -38,7 +38,7 @@ function home() {
   document.title = 'Patos de Milhas | Cursos, consultoria e milhas';
   document.querySelector('meta[name="description"]').content = 'Conheça Diego e Francielle, os cursos, a consultoria e os grupos da Patos de Milhas.';
   return `${header()}<main>
-    <section class="sky-hero" aria-labelledby="hero-title"><div class="sky-bg" aria-hidden="true"></div><img class="hero-cloud cloud-left" src="/assets/nuvem-1-1024x506.webp" alt="" aria-hidden="true"><img class="hero-cloud cloud-right" src="/assets/nuvem-1024x635.webp" alt="" aria-hidden="true"><div class="container hero-grid"><div class="hero-copy"><span class="pill intro-item"><span class="pill-icon" aria-hidden="true">✈</span> PATOS DE MILHAS · VIAJE MAIS E MELHOR</span><h1 class="intro-item" id="hero-title">O mundo fica mais perto <em>com as milhas certas.</em></h1><p class="intro-item">Cursos, consultoria e oportunidades para transformar conhecimento sobre milhas em novas possibilidades de viagem.</p><div class="hero-actions intro-item"><a class="button button-gold" href="#produtos">Conhecer os produtos ${arrow}</a><a class="button button-glass" href="#sobre">Conheça a Patos de Milhas <span aria-hidden="true">↓</span></a></div></div><div class="hero-visual intro-item"><div class="portrait-frame"><img src="/assets/fundadores-retrato.webp" alt="Diego e Francielle, fundadores da Patos de Milhas" fetchpriority="high" decoding="async"><div class="portrait-caption"><span>QUEM ESTÁ A BORDO</span><strong>Diego & Francielle</strong></div></div><img class="hero-plane" src="/assets/nuvens-1024x387.webp" alt="" aria-hidden="true"></div></div><img class="cloud-bank" src="/assets/nuvens_11zon.webp" alt="" aria-hidden="true"></section>
+    <section class="sky-hero" aria-labelledby="hero-title"><div class="sky-bg" aria-hidden="true"></div><img class="hero-cloud cloud-left" src="/assets/nuvem-1-1024x506.webp" alt="" aria-hidden="true"><img class="hero-cloud cloud-right" src="/assets/nuvem-1024x635.webp" alt="" aria-hidden="true"><div class="container hero-grid"><div class="hero-copy"><h1 class="intro-item" id="hero-title">O mundo fica mais perto <em>com as milhas certas.</em></h1><p class="intro-item">Cursos, consultoria e oportunidades para transformar conhecimento sobre milhas em novas possibilidades de viagem.</p><div class="hero-actions intro-item"><a class="button button-gold" href="#produtos">Conhecer os produtos ${arrow}</a><a class="button button-glass" href="#sobre">Conheça a Patos de Milhas <span aria-hidden="true">↓</span></a></div></div><div class="hero-visual intro-item"><div class="portrait-frame"><img src="/assets/fundadores-retrato.webp" alt="Diego e Francielle, fundadores da Patos de Milhas" fetchpriority="high" decoding="async"><div class="portrait-caption"><span>QUEM ESTÁ A BORDO</span><strong>Diego & Francielle</strong></div></div><img class="hero-plane" src="/assets/nuvens-1024x387.webp" alt="" aria-hidden="true"></div></div></section>
 
     <section class="flight-intro" id="sobre"><div class="container flight-grid"><div class="flight-copy reveal" data-motion="left"><span class="pill pill-light"><span class="pill-icon" aria-hidden="true">✈</span> UMA NOVA FORMA DE VIAJAR</span><h2>O próximo destino começa <em>muito antes do embarque.</em></h2><p>Somos Diego e Francielle, pais de duas filhas e amantes de viagens. Na Patos de Milhas, compartilhamos conhecimento por meio de cursos, consultoria, gestão de milhas e grupos de oportunidades.</p><a class="button button-dark" href="#caminhos">Descubra seu caminho ${arrow}</a></div><div class="flight-art" aria-hidden="true"><img class="flight-plane" src="/assets/container-5-1024x588.webp" alt=""></div></div></section>
 
@@ -59,9 +59,9 @@ function detail(item) {
   document.querySelector('meta[name="description"]').content = item.summary;
   const action = item.checkout || contactHref(item);
   const actionText = item.checkout ? 'Acessar link de compra' : 'Solicitar link de compra';
-  return `${header()}<main class="detail-main"><section class="detail-hero"><div class="sky-bg" aria-hidden="true"></div><div class="container detail-grid"><div class="detail-copy"><a class="back-link intro-item" href="/#produtos">← Voltar aos produtos</a><span class="pill intro-item">${item.type.toUpperCase()}</span><h1 class="intro-item">${item.title}</h1><p class="intro-item">${item.summary}</p><div class="detail-actions intro-item"><a class="button button-gold" href="${action}" target="_blank" rel="noopener">${actionText} ${arrow}</a><a class="button button-glass" href="#sobre-produto">Conheça por dentro <span aria-hidden="true">↓</span></a></div></div><div class="detail-portrait intro-item"><img src="${photo(item)}" alt="Diego e Francielle, da Patos de Milhas" fetchpriority="high" decoding="async"><span>PATOS DE MILHAS / ${item.type.toUpperCase()}</span></div></div><img class="cloud-bank" src="/assets/nuvens_11zon.webp" alt="" aria-hidden="true"></section>
+  return `${header()}<main class="detail-main"><section class="detail-hero"><div class="sky-bg" aria-hidden="true"></div><div class="container detail-grid"><div class="detail-copy"><a class="back-link intro-item" href="/#produtos">← Voltar aos produtos</a><span class="pill intro-item">${item.type.toUpperCase()}</span><h1 class="intro-item">${item.title}</h1><p class="intro-item">${item.summary}</p><div class="detail-actions intro-item"><a class="button button-gold" href="${action}" target="_blank" rel="noopener">${actionText} ${arrow}</a><a class="button button-glass" href="#sobre-produto">Conheça por dentro <span aria-hidden="true">↓</span></a></div></div><div class="detail-portrait intro-item"><img src="${photo(item)}" alt="Diego e Francielle, da Patos de Milhas" fetchpriority="high" decoding="async"><span>PATOS DE MILHAS / ${item.type.toUpperCase()}</span></div></div></section>
     <section class="detail-overview" id="sobre-produto"><div class="container detail-overview-grid"><div class="reveal"><span class="pill pill-light">SOBRE O PRODUTO</span><h2>O que você encontra <em>por aqui.</em></h2></div><div class="reveal"><p class="lead">${item.description}</p><div class="meta-pair"><span>FORMATO</span><strong>${item.format}</strong></div><div class="meta-pair"><span>ACESSO</span><strong>${item.access}</strong></div></div></div></section>
-    <section class="detail-includes"><div class="container"><div class="reveal"><span class="pill pill-light">CONTEÚDO E BENEFÍCIOS</span><h2>Por dentro da oferta.</h2></div><div class="include-list">${item.highlights.map((line,index)=>`<div class="include-row reveal"><span>${String(index+1).padStart(2,'0')}</span><p>${line}</p></div>`).join('')}</div></div></section>
+    <section class="detail-includes"><div class="container"><div class="reveal"><span class="pill pill-light">CONTEÚDO E BENEFÍCIOS</span><h2>Por dentro da oferta.</h2></div><div class="include-grid">${item.highlights.map((line,index)=>`<article class="include-card reveal"><span>${String(index+1).padStart(2,'0')}</span><p>${line}</p></article>`).join('')}</div></div></section>
     <section class="detail-contact"><div class="container detail-contact-grid"><div class="reveal"><span class="pill">PRÓXIMO PASSO</span><h2>${item.checkout ? 'Acesse a página de compra.' : 'Peça seu link de compra.'}</h2><p>${item.checkout ? 'Confira os detalhes finais da inscrição no checkout.' : 'Converse com a equipe para receber o link de compra e confirmar disponibilidade e condições atuais.'}</p><a class="button button-gold" href="${action}" target="_blank" rel="noopener">${actionText} ${arrow}</a></div><div class="detail-contact-side reveal"><span>CONTINUE EXPLORANDO</span><a href="/#produtos">Ver outros produtos ${arrow}</a></div></div></section></main>${footer()}`;
 }
 
@@ -82,18 +82,9 @@ if (reducedMotion) {
     setTimeout(() => pageRoot.classList.remove('incoming-transition', 'is-entering'), 1050);
   });
 } else {
-  Promise.all([wait(650), Promise.race([pageLoaded, wait(2200)])]).then(() => {
-    const windowFrame = document.querySelector('.preloader__window');
-    if (windowFrame) {
-      const { width, height } = windowFrame.getBoundingClientRect();
-      const scale = Math.max(innerWidth / width, innerHeight / height) * 1.7;
-      windowFrame.style.setProperty('--window-scale', String(scale));
-    }
-    pageRoot.classList.add('is-zooming');
-    setTimeout(() => {
-      pageRoot.classList.add('is-ready');
-      setTimeout(() => pageRoot.classList.remove('is-preloading', 'is-ready', 'is-zooming'), 360);
-    }, 1080);
+  Promise.all([wait(500), Promise.race([pageLoaded, wait(1800)])]).then(() => {
+    pageRoot.classList.add('is-ready');
+    setTimeout(() => pageRoot.classList.remove('is-preloading', 'is-ready'), 380);
   });
 }
 
@@ -115,7 +106,7 @@ document.addEventListener('click', event => {
 });
 window.addEventListener('pageshow', event => {
   if (!event.persisted) return;
-  pageRoot.classList.remove('is-transitioning', 'incoming-transition', 'is-entering', 'is-preloading', 'is-ready', 'is-zooming');
+  pageRoot.classList.remove('is-transitioning', 'incoming-transition', 'is-entering', 'is-preloading', 'is-ready');
   navigating = false;
   lenis?.start();
 });
@@ -160,7 +151,6 @@ if (!reducedMotion && window.gsap && window.ScrollTrigger) {
       gsap.to('.cloud-right', { xPercent: 13, yPercent: 12, ease: 'none', scrollTrigger: { trigger: homeHero, start: 'top top', end: 'bottom top', scrub: .8 } });
       gsap.to('.hero-plane', { xPercent: -32, yPercent: -33, rotate: -6, ease: 'none', scrollTrigger: { trigger: homeHero, start: 'top top', end: 'bottom top', scrub: .8 } });
     }
-    document.querySelectorAll('.cloud-bank').forEach(cloud => gsap.to(cloud, { xPercent: -8, yPercent: -10, ease: 'none', scrollTrigger: { trigger: cloud.parentElement, start: 'top bottom', end: 'bottom top', scrub: 1 } }));
     const flight = document.querySelector('.flight-intro');
     if (flight) gsap.fromTo('.flight-plane', { xPercent: 11, yPercent: 8, rotate: 2 }, { xPercent: -5, yPercent: -7, rotate: -2, ease: 'none', scrollTrigger: { trigger: flight, start: 'top bottom', end: 'bottom top', scrub: 1 } });
     document.querySelectorAll('.product-cloud').forEach((cloud, index) => gsap.to(cloud, { xPercent: index ? 12 : -12, yPercent: index ? 10 : -8, ease: 'none', scrollTrigger: { trigger: '.products-sky', start: 'top bottom', end: 'bottom top', scrub: 1 } }));
