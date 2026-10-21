@@ -21,7 +21,8 @@ const publicAssets = [
   'hero-casal-aeroporto.webp',
   'travel-experiencia.webp', 'curso-arte-milhas.webp',
   'curso-all-accor.webp', 'curso-alem-das-milhas.webp',
-  'curso-ceu-limite.webp',
+  'curso-ceu-limite.webp', 'curso-consultoria.webp',
+  'curso-gestao-milhas.webp', 'grupo-alerta-emissoes.webp',
   'gsap.min.js', 'ScrollTrigger.min.js', 'lenis.min.js',
 ];
 for (const file of publicAssets) {

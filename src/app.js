@@ -7,12 +7,12 @@ const arrow = '<span aria-hidden="true">↗</span>';
 const contact = whatsapp + '?text=' + encodeURIComponent('Olá! Vim pelo site da Patos de Milhas e gostaria de conhecer os produtos.');
 const productPhotos = {
   'arte-das-milhas': 'curso-arte-milhas.webp',
-  'consultoria-executiva-premium': 'fundadores-consultoria.webp',
-  'renovacao-consultoria': 'fundadores-vinho.webp',
-  'gestao-de-milhas': 'fundadores-mala.webp',
+  'consultoria-executiva-premium': 'curso-consultoria.webp',
+  'renovacao-consultoria': 'travel-experiencia.webp',
+  'gestao-de-milhas': 'curso-gestao-milhas.webp',
   'all-accor': 'curso-all-accor.webp',
-  'alerta-de-emissoes': 'fundadores-cidade.webp',
-  'milhas-em-primeira-mao': 'fundadores-cafe.webp',
+  'alerta-de-emissoes': 'grupo-alerta-emissoes.webp',
+  'milhas-em-primeira-mao': 'grupo-alerta-emissoes.webp',
   'alem-das-milhas': 'curso-alem-das-milhas.webp',
   'o-ceu-e-o-limite': 'curso-ceu-limite.webp',
 };
@@ -65,7 +65,7 @@ function home() {
 
     <section class="products-sky" id="produtos"><div class="products-bg" aria-hidden="true"></div><img class="product-cloud product-cloud-one" src="/assets/nuvem-1-1024x506.webp" alt="" aria-hidden="true"><img class="product-cloud product-cloud-two" src="/assets/nuvem-1024x635.webp" alt="" aria-hidden="true"><div class="container products-inner"><div class="products-heading reveal"><span class="pill">CURSOS E SERVIÇOS</span><h2>Seu próximo destino <em>começa aqui.</em></h2><p>Explore as opções da Patos de Milhas. Cada página explica o formato, o conteúdo e o próximo passo para participar.</p></div><div class="filter-bar reveal" role="group" aria-label="Filtrar produtos"><button class="filter active" data-filter="Todos" aria-pressed="true">Todos <span>${products.length}</span></button><button class="filter" data-filter="Cursos" aria-pressed="false">Cursos</button><button class="filter" data-filter="Consultoria" aria-pressed="false">Consultoria e gestão</button><button class="filter" data-filter="Grupos" aria-pressed="false">Grupos VIP</button></div><div class="product-grid">${products.map(card).join('')}</div></div></section>
 
-    <section class="premium-feature"><div class="container premium-grid"><div class="premium-copy reveal"><span class="pill pill-light">CONSULTORIA EXECUTIVA PREMIUM</span><h2>Aprendizado guiado para <em>ir mais longe.</em></h2><p>A consultoria reúne encontros online mensais em grupo, material didático e suporte no WhatsApp. É um espaço para aprender, tirar dúvidas e trocar experiências.</p><a class="button button-dark" href="/produtos/consultoria-executiva-premium/">Conhecer a consultoria ${arrow}</a></div><div class="premium-photo reveal" data-motion="right"><img src="/assets/fundadores-consultoria.webp" alt="Diego e Francielle" loading="lazy" decoding="async"><div class="premium-note"><span>CONSULTORIA EXECUTIVA PREMIUM</span><strong>Aprenda com acompanhamento</strong></div></div></div></section>
+    <section class="premium-feature"><div class="container premium-grid"><div class="premium-copy reveal"><span class="pill pill-light">CONSULTORIA EXECUTIVA PREMIUM</span><h2>Aprendizado guiado para <em>ir mais longe.</em></h2><p>A consultoria reúne encontros online mensais em grupo, material didático e suporte no WhatsApp. É um espaço para aprender, tirar dúvidas e trocar experiências.</p><a class="button button-dark" href="/produtos/consultoria-executiva-premium/">Conhecer a consultoria ${arrow}</a></div><div class="premium-photo reveal" data-motion="right"><img src="/assets/curso-consultoria.webp" alt="Diego e Francielle" loading="lazy" decoding="async"><div class="premium-note"><span>CONSULTORIA EXECUTIVA PREMIUM</span><strong>Aprenda com acompanhamento</strong></div></div></div></section>
 
     <section class="club" id="clube"><div class="container club-grid"><div class="reveal"><span class="pill">CLUBE DE VANTAGENS</span><h2>Mais benefícios <em>em cada etapa.</em></h2></div><div class="reveal"><p>Alunos ativos da Consultoria Executiva Premium têm acesso ao Clube de Vantagens, uma rede de profissionais e estabelecimentos com descontos e consultorias especializadas.</p><a class="button button-gold" href="/produtos/consultoria-executiva-premium/">Conhecer a consultoria ${arrow}</a></div></div></section>
   </main>${footer()}`;
