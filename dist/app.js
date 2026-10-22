@@ -1,4 +1,4 @@
-import { products, productHref, contactHref, whatsapp } from './data.js?v=bf5c5dedf0';
+import { products, productHref, contactHref, whatsapp } from './data.js?v=64a3cd70e4';
 
 const root = document.querySelector('#app');
 const slug = location.pathname.match(/^\/produtos\/([^/]+)\/?$/)?.[1];
@@ -57,9 +57,15 @@ function home() {
 
     <section class="flight-intro" id="sobre"><div class="container flight-grid"><div class="flight-copy reveal" data-motion="left"><span class="pill pill-light"><span class="pill-icon" aria-hidden="true">✈</span> UMA NOVA FORMA DE VIAJAR</span><h2>O próximo destino começa <em>muito antes do embarque.</em></h2><p>Somos Diego e Francielle, pais de duas filhas e amantes de viagens. Na Patos de Milhas, compartilhamos conhecimento por meio de cursos, consultoria, gestão de milhas e grupos de oportunidades.</p><a class="button button-dark" href="#caminhos">Descubra seu caminho ${arrow}</a></div><div class="flight-art" aria-hidden="true"><img class="flight-photo" src="/assets/aeroporto-pexels-kelly.webp" alt=""></div></div></section>
 
-    <section class="founders">${flightDivider()}<div class="container founders-grid"><div class="founders-image reveal" data-motion="left"><img src="/assets/travel-experiencia.webp" alt="Dois viajantes seguindo juntos pelo aeroporto em direção ao embarque" loading="lazy" decoding="async"><span>MAIS POSSIBILIDADES PARA VIAJAR</span></div><div class="founders-copy reveal" data-motion="right"><span class="pill pill-light">QUEM SOMOS</span><h2>Experiência compartilhada. <em>Mais possibilidades para você.</em></h2><p>Conheça os caminhos que criamos para quem quer aprender, planejar viagens ou contar com acompanhamento no universo das milhas.</p><a class="text-action" href="#produtos">Explorar cursos e serviços ${arrow}</a></div></div></section>
+    <section class="travel-story" aria-labelledby="travel-story-title"><div class="container travel-story-heading reveal"><span class="pill pill-light">VIAGENS QUE VIRAM HISTÓRIA</span><h2 id="travel-story-title">A próxima lembrança <em>começa com um plano.</em></h2><p>Deslize pela jornada: conhecimento, escolhas inteligentes e mais espaço para viver cada destino.</p></div><div class="travel-story-stage"><div class="travel-story-track">
+      <article class="travel-story-card"><img src="/assets/travel-experiencia.webp" alt="Casal caminhando pelo aeroporto em direção ao embarque" loading="lazy" decoding="async"><div class="travel-story-card__shade"></div><div class="travel-story-card__copy"><span>01 — O PRIMEIRO PASSO</span><h3>Entender as milhas<br><em>muda o jeito de planejar.</em></h3><p>Aprenda a transformar pontos e oportunidades em escolhas melhores.</p></div></article>
+      <article class="travel-story-card"><img src="/assets/fundadores-cidade.webp" alt="Diego e Francielle explorando uma cidade durante uma viagem" loading="lazy" decoding="async"><div class="travel-story-card__shade"></div><div class="travel-story-card__copy"><span>02 — O CAMINHO</span><h3>Mais possibilidades<br><em>para chegar mais longe.</em></h3><p>Planeje cada etapa com estratégia, informação e tranquilidade.</p></div></article>
+      <article class="travel-story-card"><img src="/assets/fundadores-cafe.webp" alt="Diego e Francielle aproveitando uma pausa em uma viagem" loading="lazy" decoding="async"><div class="travel-story-card__shade"></div><div class="travel-story-card__copy"><span>03 — A LEMBRANÇA</span><h3>Viajar melhor é<br><em>viver o destino.</em></h3><p>O valor da viagem está também nos momentos que você leva com você.</p></div></article>
+    </div><div class="travel-story-progress" aria-hidden="true"><span>01</span><i><b></b></i><span>03</span></div></div></section>
 
     <section class="testimonials" aria-labelledby="testimonials-title"><div class="container testimonials-heading"><span class="pill pill-light">QUEM VIAJOU COM A GENTE</span><h2 id="testimonials-title">Histórias que <em>inspiram novas viagens.</em></h2><p>Palavras de quem já começou a aproveitar melhor o universo das milhas.</p></div><div class="testimonial-marquee" role="region" aria-label="Depoimentos de alunos. A faixa se move continuamente; passe o cursor ou foque um card para pausar."><div class="testimonial-track"><div class="testimonial-set">${testimonials.map(testimonialCard).join('')}</div><div class="testimonial-set" aria-hidden="true">${testimonials.map(testimonialCard).join('')}</div></div></div></section>
+
+    <section class="window-journey" aria-labelledby="window-journey-title"><div class="window-journey__sticky"><div class="window-journey__sky" aria-hidden="true"><img class="window-cloud window-cloud--left" src="/assets/nuvem-1-1024x506.webp" alt=""><img class="window-cloud window-cloud--right" src="/assets/nuvem-1024x635.webp" alt=""></div><div class="plane-window__portal"><div class="plane-window__view"></div><div class="plane-window__copy"><span class="pill">O PRÓXIMO DESTINO</span><h2 id="window-journey-title">O mundo fica mais perto <em>quando você sabe como chegar.</em></h2><p>Descubra cursos, consultoria e oportunidades para planejar sua próxima viagem com mais estratégia.</p><a class="button button-gold" href="#produtos">Encontrar meu caminho ${arrow}</a></div></div><div class="plane-window__frame" aria-hidden="true"><span></span></div><div class="window-journey__hint" aria-hidden="true"><span>CONTINUE DESCENDO</span><i>↓</i></div></div></section>
 
     <section class="pathways" id="caminhos"><div class="container"><div class="section-heading reveal"><span class="pill pill-light">SIMPLES DE COMEÇAR</span><h2>Escolha a forma de <em>seguir viagem.</em></h2><p>Há diferentes maneiras de aproveitar o universo das milhas. Encontre a que faz sentido para o seu momento.</p></div><div class="pathway-grid"><a class="pathway reveal" href="#produtos"><span>01 / APRENDER</span><div class="path-icon" aria-hidden="true">↗</div><h3>Cursos</h3><p>Aulas gravadas e experiências presenciais para estudar e aplicar o conhecimento.</p><strong>Ver cursos ↗</strong></a><a class="pathway reveal" href="/produtos/consultoria-executiva-premium/"><span>02 / TER ACOMPANHAMENTO</span><div class="path-icon" aria-hidden="true">✧</div><h3>Consultoria e gestão</h3><p>Orientação em grupo ou gestão das suas milhas, conforme a forma de apoio que você procura.</p><strong>Conhecer opções ↗</strong></a><a class="pathway reveal" href="#produtos"><span>03 / ACOMPANHAR</span><div class="path-icon" aria-hidden="true">✈</div><h3>Grupos VIP</h3><p>Informações selecionadas e oportunidades para acompanhar no seu dia a dia.</p><strong>Ver grupos ↗</strong></a></div></div></section>
 
@@ -197,6 +203,35 @@ if (!reducedMotion && window.gsap && window.ScrollTrigger) {
     placePlane(0);
     ScrollTrigger.create({ trigger: divider, start: 'top bottom', end: 'bottom top', scrub: .45, invalidateOnRefresh: true, onUpdate: self => placePlane(self.progress), onRefresh: self => placePlane(self.progress) });
   });
+  const story = document.querySelector('.travel-story');
+  const storyStage = story?.querySelector('.travel-story-stage');
+  const storyTrack = story?.querySelector('.travel-story-track');
+  const storyProgress = story?.querySelector('.travel-story-progress b');
+  if (story && storyStage && storyTrack && !compact) {
+    const travelDistance = () => {
+      const style = getComputedStyle(storyStage);
+      const sideInset = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
+      return Math.max(0, storyTrack.scrollWidth - storyStage.clientWidth + sideInset);
+    };
+    gsap.to(storyTrack, { x: () => -travelDistance(), ease: 'none', scrollTrigger: {
+      trigger: storyStage, start: 'top top', end: () => `+=${Math.max(window.innerHeight * 1.35, travelDistance())}`,
+      pin: true, scrub: .8, anticipatePin: 1, invalidateOnRefresh: true,
+      onUpdate: self => { if (storyProgress) gsap.set(storyProgress, { scaleX: self.progress }); }
+    }});
+  }
+  const windowJourney = document.querySelector('.window-journey');
+  const planePortal = windowJourney?.querySelector('.plane-window__portal');
+  const planeFrame = windowJourney?.querySelector('.plane-window__frame');
+  const windowCopy = windowJourney?.querySelector('.plane-window__copy');
+  if (windowJourney && planePortal) {
+    const windowTimeline = gsap.timeline({ scrollTrigger: {
+      trigger: windowJourney, start: 'top top', end: 'bottom bottom', scrub: .8, invalidateOnRefresh: true
+    }});
+    windowTimeline.to(planePortal, { width: '100vw', height: '100svh', borderRadius: '0px', borderWidth: '0px', boxShadow: '0 0 0 0 rgba(0,0,0,0)', ease: 'none' }, 0);
+    if (planeFrame) windowTimeline.to(planeFrame, { opacity: 0, scale: 1.12, ease: 'none' }, 0);
+    if (windowCopy) windowTimeline.fromTo(windowCopy, { autoAlpha: 0, y: 36 }, { autoAlpha: 1, y: 0, ease: 'none' }, .48);
+    windowJourney.querySelectorAll('.window-cloud').forEach((cloud, index) => windowTimeline.to(cloud, { xPercent: index ? 24 : -22, yPercent: index ? -8 : 8, ease: 'none' }, 0));
+  }
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const cursor = document.createElement('div');
     cursor.className = 'custom-cursor';
