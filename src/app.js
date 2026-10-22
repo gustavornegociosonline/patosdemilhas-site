@@ -63,9 +63,9 @@ function home() {
       <article class="travel-story-card"><img src="/assets/fundadores-cafe.webp" alt="Diego e Francielle aproveitando uma pausa em uma viagem" loading="lazy" decoding="async"><div class="travel-story-card__shade"></div><div class="travel-story-card__copy"><span>03 — A LEMBRANÇA</span><h3>Viajar melhor é<br><em>viver o destino.</em></h3><p>O valor da viagem está também nos momentos que você leva com você.</p></div></article>
     </div><div class="travel-story-progress" aria-hidden="true"><span>01</span><i><b></b></i><span>03</span></div></div></section>
 
-    <section class="testimonials" aria-labelledby="testimonials-title"><div class="container testimonials-heading"><span class="pill pill-light">QUEM VIAJOU COM A GENTE</span><h2 id="testimonials-title">Histórias que <em>inspiram novas viagens.</em></h2><p>Palavras de quem já começou a aproveitar melhor o universo das milhas.</p></div><div class="testimonial-marquee" role="region" aria-label="Depoimentos de alunos. A faixa se move continuamente; passe o cursor ou foque um card para pausar."><div class="testimonial-track"><div class="testimonial-set">${testimonials.map(testimonialCard).join('')}</div><div class="testimonial-set" aria-hidden="true">${testimonials.map(testimonialCard).join('')}</div></div></div></section>
+    <section class="testimonials" aria-labelledby="testimonials-title">${flightDivider()}<div class="container testimonials-heading"><span class="pill pill-light">QUEM VIAJOU COM A GENTE</span><h2 id="testimonials-title">Histórias que <em>inspiram novas viagens.</em></h2><p>Palavras de quem já começou a aproveitar melhor o universo das milhas.</p></div><div class="testimonial-marquee" role="region" aria-label="Depoimentos de alunos. A faixa se move continuamente; passe o cursor ou foque um card para pausar."><div class="testimonial-track"><div class="testimonial-set">${testimonials.map(testimonialCard).join('')}</div><div class="testimonial-set" aria-hidden="true">${testimonials.map(testimonialCard).join('')}</div></div></div></section>
 
-    <section class="window-journey" aria-labelledby="window-journey-title"><div class="window-journey__sticky"><div class="window-journey__sky" aria-hidden="true"><img class="window-cloud window-cloud--left" src="/assets/nuvem-1-1024x506.webp" alt=""><img class="window-cloud window-cloud--right" src="/assets/nuvem-1024x635.webp" alt=""></div><div class="plane-window__portal"><div class="plane-window__view"></div><div class="plane-window__copy"><span class="pill">O PRÓXIMO DESTINO</span><h2 id="window-journey-title">O mundo fica mais perto <em>quando você sabe como chegar.</em></h2><p>Descubra cursos, consultoria e oportunidades para planejar sua próxima viagem com mais estratégia.</p><a class="button button-gold" href="#produtos">Encontrar meu caminho ${arrow}</a></div></div><div class="plane-window__frame" aria-hidden="true"><span></span></div><div class="window-journey__hint" aria-hidden="true"><span>CONTINUE DESCENDO</span><i>↓</i></div></div></section>
+    <section class="window-journey" aria-labelledby="window-journey-title"><div class="window-journey__sticky"><div class="window-journey__sky" aria-hidden="true"><img class="window-cloud window-cloud--left" src="/assets/nuvem-1-1024x506.webp" alt=""><img class="window-cloud window-cloud--right" src="/assets/nuvem-1024x635.webp" alt=""></div><div class="plane-window__portal" aria-hidden="true"><div class="plane-window__view"></div></div><div class="plane-window__frame" aria-hidden="true"><span></span></div><div class="plane-window__copy"><span class="pill">O PRÓXIMO DESTINO</span><h2 id="window-journey-title">O mundo fica mais perto <em>quando você sabe como chegar.</em></h2><p>Descubra cursos, consultoria e oportunidades para planejar sua próxima viagem com mais estratégia.</p><a class="button button-gold" href="#produtos">Encontrar meu caminho ${arrow}</a></div><div class="window-journey__hint" aria-hidden="true"><span>CONTINUE DESCENDO</span><i>↓</i></div></div></section>
 
     <section class="pathways" id="caminhos"><div class="container"><div class="section-heading reveal"><span class="pill pill-light">SIMPLES DE COMEÇAR</span><h2>Escolha a forma de <em>seguir viagem.</em></h2><p>Há diferentes maneiras de aproveitar o universo das milhas. Encontre a que faz sentido para o seu momento.</p></div><div class="pathway-grid"><a class="pathway reveal" href="#produtos"><span>01 / APRENDER</span><div class="path-icon" aria-hidden="true">↗</div><h3>Cursos</h3><p>Aulas gravadas e experiências presenciais para estudar e aplicar o conhecimento.</p><strong>Ver cursos ↗</strong></a><a class="pathway reveal" href="/produtos/consultoria-executiva-premium/"><span>02 / TER ACOMPANHAMENTO</span><div class="path-icon" aria-hidden="true">✧</div><h3>Consultoria e gestão</h3><p>Orientação em grupo ou gestão das suas milhas, conforme a forma de apoio que você procura.</p><strong>Conhecer opções ↗</strong></a><a class="pathway reveal" href="#produtos"><span>03 / ACOMPANHAR</span><div class="path-icon" aria-hidden="true">✈</div><h3>Grupos VIP</h3><p>Informações selecionadas e oportunidades para acompanhar no seu dia a dia.</p><strong>Ver grupos ↗</strong></a></div></div></section>
 
@@ -201,7 +201,8 @@ if (!reducedMotion && window.gsap && window.ScrollTrigger) {
       gsap.set(plane, { x: point.x - bounds.left - 21, y: point.y - bounds.top - 21, rotation: angle + 90 });
     };
     placePlane(0);
-    ScrollTrigger.create({ trigger: divider, start: 'top bottom', end: 'bottom top', scrub: .45, invalidateOnRefresh: true, onUpdate: self => placePlane(self.progress), onRefresh: self => placePlane(self.progress) });
+    const flightSection = divider.closest('.testimonials') || divider;
+    ScrollTrigger.create({ trigger: flightSection, start: 'top 82%', end: 'top 20%', scrub: .55, invalidateOnRefresh: true, onUpdate: self => placePlane(self.progress), onRefresh: self => placePlane(self.progress) });
   });
   const story = document.querySelector('.travel-story');
   const storyStage = story?.querySelector('.travel-story-stage');
@@ -222,15 +223,20 @@ if (!reducedMotion && window.gsap && window.ScrollTrigger) {
   const windowJourney = document.querySelector('.window-journey');
   const planePortal = windowJourney?.querySelector('.plane-window__portal');
   const planeFrame = windowJourney?.querySelector('.plane-window__frame');
+  const planeView = windowJourney?.querySelector('.plane-window__view');
   const windowCopy = windowJourney?.querySelector('.plane-window__copy');
+  const windowHint = windowJourney?.querySelector('.window-journey__hint');
   if (windowJourney && planePortal) {
     const windowTimeline = gsap.timeline({ scrollTrigger: {
-      trigger: windowJourney, start: 'top top', end: 'bottom bottom', scrub: .8, invalidateOnRefresh: true
+      trigger: windowJourney, start: 'top top', end: 'bottom bottom', scrub: .65, invalidateOnRefresh: true
     }});
-    windowTimeline.to(planePortal, { width: '100vw', height: '100svh', borderRadius: '0px', borderWidth: '0px', boxShadow: '0 0 0 0 rgba(0,0,0,0)', ease: 'none' }, 0);
-    if (planeFrame) windowTimeline.to(planeFrame, { opacity: 0, scale: 1.12, ease: 'none' }, 0);
-    if (windowCopy) windowTimeline.fromTo(windowCopy, { autoAlpha: 0, y: 36 }, { autoAlpha: 1, y: 0, ease: 'none' }, .48);
-    windowJourney.querySelectorAll('.window-cloud').forEach((cloud, index) => windowTimeline.to(cloud, { xPercent: index ? 24 : -22, yPercent: index ? -8 : 8, ease: 'none' }, 0));
+    const windowZoom = () => Math.max(window.innerWidth / planePortal.offsetWidth, window.innerHeight / planePortal.offsetHeight) * 1.12;
+    windowTimeline.to(planePortal, { scale: windowZoom, borderRadius: '0%', borderWidth: 0, boxShadow: '0 0 0 0 rgba(0,0,0,0)', ease: 'none', duration: .74 }, 0);
+    if (planeFrame) windowTimeline.to(planeFrame, { scale: windowZoom, autoAlpha: 0, ease: 'none', duration: .62 }, 0);
+    if (planeView) windowTimeline.fromTo(planeView, { scale: 1.08 }, { scale: 1.34, ease: 'none', duration: .74 }, 0);
+    if (windowCopy) windowTimeline.fromTo(windowCopy, { autoAlpha: 0, y: 32 }, { autoAlpha: 1, y: 0, ease: 'none', duration: .25 }, .67);
+    if (windowHint) windowTimeline.to(windowHint, { autoAlpha: 0, y: -10, ease: 'none', duration: .14 }, .34);
+    windowJourney.querySelectorAll('.window-cloud').forEach((cloud, index) => windowTimeline.to(cloud, { xPercent: index ? 30 : -28, yPercent: index ? -10 : 10, scale: 1.1, ease: 'none', duration: .74 }, 0));
   }
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const cursor = document.createElement('div');

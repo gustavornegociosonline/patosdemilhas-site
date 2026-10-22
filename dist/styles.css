@@ -141,7 +141,7 @@ h2 { font-size: clamp(36px, 3.8vw, 56px); font-weight: 500; }
 .founders-image span { position: absolute; z-index: 1; bottom: 26px; left: 26px; color: white; font-size: 10px; font-weight: 700; letter-spacing: .17em; }
 .founders-copy h2 { margin: 28px 0; }
 .founders-copy p { max-width: 520px; margin-bottom: 27px; color: #c5c1bb; line-height: 1.8; }
-.testimonials { overflow: hidden; padding: 112px 0 105px; color: var(--text); background: #10100f; }
+.testimonials { position: relative; overflow: hidden; padding: 112px 0 105px; color: var(--text); background: #10100f; }
 .testimonials-heading { max-width: 760px; margin: 0 auto 42px; text-align: center; }
 .testimonials-heading h2 { margin: 23px 0 14px; }
 .testimonials-heading h2 em { color: var(--gold); }
@@ -449,19 +449,19 @@ h2 { font-size: clamp(36px, 3.8vw, 56px); font-weight: 500; }
 .travel-story-progress b { position: absolute; inset: 0 auto 0 0; width: 100%; background: var(--gold); transform: scaleX(0); transform-origin: left; }
 
 /* A plane-window portal grows into a full-screen destination reveal. */
-.window-journey { position: relative; height: 185svh; min-height: 1100px; background: #090909; }
+.window-journey { position: relative; height: 225svh; min-height: 1300px; background: #090909; }
 .window-journey__sticky { position: sticky; top: 0; display: grid; width: 100%; height: 100svh; min-height: 580px; place-items: center; overflow: hidden; isolation: isolate; background: radial-gradient(ellipse at 50% 48%,#24221e 0,#111110 52%,#080808 100%); }
 .window-journey__sky { position: absolute; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; }
 .window-journey__sky::after { position: absolute; inset: 0; content: ''; background: linear-gradient(180deg,rgba(5,5,5,.14),rgba(5,5,5,.48)); }
 .window-cloud { position: absolute; width: min(44vw,620px); max-width: none; opacity: .29; filter: grayscale(1) sepia(.22); will-change: transform; }
 .window-cloud--left { top: 5%; left: -12%; }
 .window-cloud--right { right: -12%; bottom: 4%; width: min(40vw,560px); }
-.plane-window__portal { position: relative; z-index: 1; display: grid; width: min(72vw,880px); height: min(58vw,570px); min-height: 390px; overflow: hidden; place-items: center; border: 18px solid #242320; border-radius: 47% / 49%; background: #090909; box-shadow: 0 0 0 5px rgba(221,177,107,.48),0 28px 110px rgba(0,0,0,.72),inset 0 0 0 2px rgba(255,255,255,.17); will-change: width,height,border-radius,box-shadow; }
-.plane-window__view { position: absolute; inset: 0; background: linear-gradient(90deg,rgba(7,7,7,.55),rgba(7,7,7,.12) 72%),linear-gradient(0deg,rgba(7,7,7,.5),transparent 70%),url('/assets/hero-casal-aeroporto.webp') center 44% / cover no-repeat; filter: saturate(.76); transform: scale(1.06); }
-.plane-window__copy { position: absolute; z-index: 2; right: max(7vw,34px); bottom: clamp(32px,9vh,100px); left: max(7vw,34px); max-width: 780px; visibility: hidden; opacity: 0; }
+.plane-window__portal { position: relative; z-index: 1; display: grid; width: min(34vw,460px); height: min(68svh,560px); min-height: 400px; overflow: hidden; place-items: center; border: 18px solid #363530; border-radius: 46% / 36%; background: #090909; box-shadow: 0 0 0 8px #121211,0 0 0 10px rgba(221,177,107,.62),0 32px 100px rgba(0,0,0,.78),inset 0 0 0 2px rgba(255,255,255,.28); transform-origin: center; will-change: transform,border-radius,border-width,box-shadow; }
+.plane-window__view { position: absolute; inset: 0; background: linear-gradient(90deg,rgba(7,7,7,.58),rgba(7,7,7,.08) 74%),linear-gradient(0deg,rgba(7,7,7,.55),transparent 72%),url('/assets/hero-casal-aeroporto.webp') 59% center / cover no-repeat; filter: saturate(.82); transform: scale(1.08); will-change: transform; }
+.plane-window__copy { position: absolute; z-index: 3; right: max(7vw,34px); bottom: clamp(35px,9vh,105px); left: max(7vw,34px); max-width: 780px; visibility: hidden; opacity: 0; }
 .plane-window__copy h2 { max-width: 760px; margin: 24px 0 17px; font-size: clamp(38px,5.3vw,72px); }
 .plane-window__copy p { max-width: 560px; margin-bottom: 28px; color: #e2e0dc; font-size: clamp(14px,1.3vw,17px); }
-.plane-window__frame { position: absolute; z-index: 2; width: min(72vw,880px); height: min(58vw,570px); min-height: 390px; border: 2px solid rgba(240,211,159,.82); border-radius: 47% / 49%; box-shadow: inset 0 0 0 9px rgba(16,15,13,.78),inset 0 0 0 11px rgba(255,255,255,.12); pointer-events: none; will-change: transform,opacity; }
+.plane-window__frame { position: absolute; z-index: 2; top: 50%; left: 50%; width: min(34vw,460px); height: min(68svh,560px); min-height: 400px; border: 2px solid rgba(240,211,159,.9); border-radius: 46% / 36%; box-shadow: 0 0 0 15px rgba(17,17,16,.9),0 0 0 17px rgba(255,255,255,.12),inset 0 0 0 9px rgba(16,15,13,.78),inset 0 0 0 11px rgba(255,255,255,.18); transform: translate(-50%,-50%); transform-origin: center; pointer-events: none; will-change: transform,opacity; }
 .window-journey__hint { position: absolute; bottom: 26px; left: 50%; display: flex; align-items: center; gap: 12px; color: #e6d1ab; font-size: 9px; font-weight: 700; letter-spacing: .17em; transform: translateX(-50%); }
 .window-journey__hint i { font-size: 17px; font-style: normal; animation: window-hint 1.2s ease-in-out infinite alternate; }
 @keyframes window-hint { to { transform: translateY(5px); } }
@@ -476,13 +476,13 @@ h2 { font-size: clamp(36px, 3.8vw, 56px); font-weight: 500; }
   .travel-story-card__copy { right: 22px; bottom: 27px; left: 22px; }
   .travel-story-card__copy h3 { font-size: clamp(34px,8vw,48px); }
   .travel-story-progress { position: relative; right: auto; bottom: auto; left: auto; margin: 20px 4px 0; }
-  .window-journey { height: 155svh; min-height: 980px; }
+  .window-journey { height: 195svh; min-height: 1120px; }
   .window-journey__sticky { min-height: 560px; }
   .window-cloud { width: 70vw; opacity: .2; }
   .window-cloud--left { top: 9%; left: -34%; }
   .window-cloud--right { right: -34%; bottom: 8%; width: 66vw; }
-  .plane-window__portal { width: 88vw; height: 61svh; min-height: 400px; border-width: 13px; }
-  .plane-window__frame { width: 88vw; height: 61svh; min-height: 400px; }
+  .plane-window__portal { width: 74vw; height: 64svh; min-height: 420px; border-width: 15px; }
+  .plane-window__frame { width: 74vw; height: 64svh; min-height: 420px; }
   .plane-window__copy { right: 25px; bottom: max(50px,8vh); left: 25px; }
   .plane-window__copy h2 { font-size: clamp(35px,8vw,53px); }
 }
@@ -492,10 +492,10 @@ h2 { font-size: clamp(36px, 3.8vw, 56px); font-weight: 500; }
   .travel-story-card { flex-basis: 86vw; height: 60svh; min-height: 390px; }
   .travel-story-card__copy h3 { font-size: clamp(31px,8vw,42px); }
   .travel-story-card__copy p { font-size: 13px; }
-  .window-journey { height: 145svh; min-height: 900px; }
+  .window-journey { height: 185svh; min-height: 1040px; }
   .window-journey__sticky { min-height: 540px; }
-  .plane-window__portal { width: 91vw; height: 58svh; min-height: 360px; border-width: 10px; }
-  .plane-window__frame { width: 91vw; height: 58svh; min-height: 360px; }
+  .plane-window__portal { width: 76vw; height: 62svh; min-height: 380px; border-width: 12px; }
+  .plane-window__frame { width: 76vw; height: 62svh; min-height: 380px; }
   .plane-window__copy { right: 21px; bottom: max(45px,7vh); left: 21px; }
   .plane-window__copy h2 { margin: 18px 0 13px; font-size: clamp(32px,8.6vw,44px); }
   .plane-window__copy p { font-size: 13px; }
