@@ -1,11 +1,11 @@
 :root {
-  --ink: #090909;
+  --ink: #0a0a0a;
   --sky: #171513;
   --sky-deep: #0d0d0c;
   --paper: #121211;
   --paper-dark: #1b1a18;
-  --gold: #ddb16b;
-  --gold-light: #f0d39f;
+  --gold: #d4af37;
+  --gold-light: #e8d28a;
   --text: #f8f7f3;
   --muted: #c9c9c9;
   --line: rgba(255,255,255,.22);
@@ -102,7 +102,7 @@ h2 { font-size: clamp(36px, 3.8vw, 56px); font-weight: 500; }
 /* Sky hero and moving layers. */
 .sky-hero, .detail-hero { position: relative; isolation: isolate; overflow: hidden; background: var(--sky-deep); }
 .sky-bg { position: absolute; z-index: -3; inset: 0; background: linear-gradient(90deg,rgba(5,5,5,.82),rgba(8,8,8,.56) 55%,rgba(8,8,8,.36)), url('/assets/hero-1-scaled.webp') center 43% / cover no-repeat; }
-.sky-bg-home { background-image: linear-gradient(90deg,rgba(5,5,5,.94) 0%,rgba(5,5,5,.82) 31%,rgba(5,5,5,.46) 56%,rgba(5,5,5,.16) 100%),linear-gradient(0deg,rgba(6,6,6,.8),transparent 48%),url('/assets/hero-casal-aeroporto.webp'); background-position: center,center,center 44%; }
+.sky-bg-home { background-color: #0a0a0a; background-image: linear-gradient(90deg,rgba(5,5,5,.97) 0%,rgba(5,5,5,.86) 34%,rgba(5,5,5,.43) 62%,rgba(5,5,5,.12) 100%),linear-gradient(0deg,rgba(6,6,6,.8),transparent 48%),url('/assets/fundadores-retrato.webp'); background-position: center,center,right 34%; background-size: cover,cover,auto 100%; background-repeat: no-repeat; }
 .sky-hero { min-height: 900px; padding-top: 160px; }
 .sky-hero::after, .detail-hero::after { content: ''; position: absolute; z-index: -1; inset: 0; background: radial-gradient(circle at 71% 42%,rgba(221,177,107,.13),transparent 37%); pointer-events: none; }
 .sky-hero::before, .detail-hero::before { content: ''; position: absolute; z-index: -2; right: 0; bottom: 0; left: 0; height: clamp(110px,16vw,220px); background: linear-gradient(180deg,transparent,var(--paper)); pointer-events: none; }
@@ -173,6 +173,27 @@ h2 { font-size: clamp(36px, 3.8vw, 56px); font-weight: 500; }
 .pathway h3 { margin: 0 0 14px; font-size: 26px; font-weight: 500; }
 .pathway p { max-width: 320px; margin-bottom: 25px; color: #c5c1bb; font-size: 14px; }
 .pathway strong { margin-top: auto; color: var(--gold); font-size: 13px; }
+
+/* Four independent services, groups and closing invitation from the approved guide. */
+.solutions { padding: 116px 0 128px; background: #141413; }
+.solution-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+.solution-card { display: flex; min-height: 360px; flex-direction: column; padding: clamp(28px,4vw,50px); border: 1px solid rgba(212,175,55,.25); border-radius: 18px; background: linear-gradient(145deg,#23221f,#171716 78%); box-shadow: 0 22px 52px rgba(0,0,0,.22); }
+.solution-card > span, .group-card > span:first-child { color: var(--gold-light); font-size: 10px; font-weight: 700; letter-spacing: .16em; }
+.solution-card h3, .group-card h3 { margin: 34px 0 16px; font-size: clamp(30px,3.1vw,44px); font-weight: 500; }
+.solution-card p, .group-card p { max-width: 560px; color: #c8c5bf; }
+.solution-card a, .group-card > a:not(.button) { display: inline-flex; align-items: center; gap: 18px; width: fit-content; margin-top: auto; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.16); color: var(--gold-light); font-size: 13px; font-weight: 700; }
+.groups { padding: 118px 0 128px; background: #151514; }
+.group-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+.group-card { display: flex; min-height: 410px; flex-direction: column; align-items: flex-start; padding: clamp(28px,4vw,50px); border: 1px solid rgba(255,255,255,.14); border-radius: 18px; background: #211f1c; }
+.group-card strong { margin: 0 0 15px; color: var(--gold-light); font-size: 16px; }
+.group-card .button { margin-top: auto; }
+.button-outline { border-color: rgba(255,255,255,.3); background: transparent; color: #fff; }
+.button-disabled { opacity: .52; cursor: not-allowed; }
+.button-disabled:hover { transform: none; }
+.final-cta { padding: 132px 0; background: #0a0a0a; }
+.final-cta-inner { max-width: 920px; text-align: center; }
+.final-cta h2 { margin: 27px auto 18px; font-size: clamp(42px,5.2vw,72px); }
+.final-cta p { max-width: 690px; margin: 0 auto 34px; color: #c8c5bf; font-size: 17px; }
 
 /* Product showcase: sky, drifting clouds, and light editorial tiles. */
 .products-sky { position: relative; isolation: isolate; overflow: hidden; padding: 120px 0 145px; background: var(--sky-deep); }
@@ -335,7 +356,7 @@ h2 { font-size: clamp(36px, 3.8vw, 56px); font-weight: 500; }
   .menu-open .menu-toggle span:first-child { top: 20px; transform: rotate(45deg); }
   .menu-open .menu-toggle span:last-child { top: 20px; transform: rotate(-45deg); }
   .sky-hero { min-height: 0; padding-top: 118px; }
-  .sky-bg-home { background-image: linear-gradient(90deg,rgba(5,5,5,.88),rgba(5,5,5,.53) 64%,rgba(5,5,5,.35)),linear-gradient(0deg,rgba(6,6,6,.82),transparent 55%),url('/assets/hero-casal-aeroporto.webp'); background-position: center,center,right 44%; background-size: cover,cover,auto 100%; }
+  .sky-bg-home { background-image: linear-gradient(90deg,rgba(5,5,5,.9),rgba(5,5,5,.55) 64%,rgba(5,5,5,.28)),linear-gradient(0deg,rgba(6,6,6,.86),transparent 55%),url('/assets/fundadores-retrato.webp'); background-position: center,center,center 28%; background-size: cover,cover,cover; }
   .hero-grid, .flight-grid, .founders-grid, .premium-grid, .club-grid, .detail-grid, .detail-overview-grid, .detail-contact-grid { grid-template-columns: 1fr; }
   .hero-grid { gap: 0; }
   .hero-copy { padding: 50px 0 20px; }
@@ -352,6 +373,9 @@ h2 { font-size: clamp(36px, 3.8vw, 56px); font-weight: 500; }
   .testimonial-card { flex-basis: min(78vw,320px); min-height: 390px; }
   .pathways { padding: 88px 0; }
   .pathway-grid { grid-template-columns: 1fr; }
+  .solution-grid, .group-grid { grid-template-columns: 1fr; }
+  .solutions, .groups, .final-cta { padding: 88px 0; }
+  .solution-card, .group-card { min-height: 310px; }
   .pathway { min-height: 265px; }
   .path-icon { margin: 15px 0; }
   .products-sky { padding: 95px 0; }

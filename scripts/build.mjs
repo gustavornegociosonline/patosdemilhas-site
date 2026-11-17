@@ -39,7 +39,7 @@ await writeFile(join(dist, 'app.js'), app.replace("from './data.js'", `from './d
 const html = (await readFile(join(source, 'index.html'), 'utf8'))
   .replace('/styles.css"', `/styles.css?v=${revision}"`)
   .replace('/app.js"', `/app.js?v=${revision}"`);
-const homeHtml = html.replace('    <link rel="stylesheet"', '    <link rel="preload" as="image" href="/assets/hero-1-scaled.webp" fetchpriority="high">\n    <link rel="preload" as="image" href="/assets/fundadores-retrato.webp" fetchpriority="high">\n    <link rel="stylesheet"');
+const homeHtml = html.replace('    <link rel="stylesheet"', '    <link rel="preload" as="image" href="/assets/fundadores-retrato.webp" fetchpriority="high">\n    <link rel="stylesheet"');
 await writeFile(join(dist, 'index.html'), homeHtml);
 for (const product of products) {
   const directory = join(dist, 'produtos', product.slug);
