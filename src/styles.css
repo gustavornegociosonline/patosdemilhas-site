@@ -305,6 +305,36 @@ h2 { font-size: clamp(36px, 3.8vw, 56px); font-weight: 500; }
 .policy-icon { display: grid; width: 48px; height: 48px; place-items: center; border-radius: 50%; background: var(--gold); color: #15130f; font-size: 22px; font-weight: 700; }
 .detail-policy h2 { margin: 18px 0 10px; font-size: clamp(27px,3vw,38px); }
 .detail-policy p { max-width: 760px; margin: 0; color: #c7c4bd; font-size: 14px; line-height: 1.7; }
+.renewal-section { padding: 116px 0; background: #171716; }
+.renewal-grid { display: grid; grid-template-columns: 1fr .9fr; gap: 9%; align-items: center; }
+.renewal-grid h2 { margin: 26px 0 18px; }
+.renewal-grid > div:first-child > p { max-width: 610px; margin-bottom: 30px; color: #c9c6bf; }
+.renewal-card { padding: 32px; border: 1px solid rgba(212,175,55,.42); border-radius: 18px; background: linear-gradient(145deg,#26231d,#111 76%); }
+.renewal-card h3 { margin: 14px 0 22px; color: var(--gold-light); font-size: clamp(28px,3vw,40px); }
+.renewal-card ul { display: grid; gap: 12px; margin: 23px 0 0; padding: 23px 0 0 20px; border-top: 1px solid rgba(255,255,255,.16); color: #d2cfc8; font-size: 14px; }
+
+/* Dedicated Club page, using only the partner information supplied. */
+.club-hero { position: relative; isolation: isolate; display: grid; min-height: 780px; align-items: center; overflow: hidden; background: #0a0a0a; }
+.club-hero-bg { position: absolute; z-index: -2; inset: 0; background: linear-gradient(90deg,rgba(6,6,6,.97),rgba(6,6,6,.8) 50%,rgba(6,6,6,.34)),linear-gradient(0deg,#0a0a0a 0,transparent 38%),url('/assets/fundadores-cafe.webp') right 44% / auto 100% no-repeat; }
+.club-hero-copy { padding-top: 130px; }
+.club-hero-copy h1 { max-width: 760px; margin: 28px 0 20px; font-size: clamp(50px,6vw,82px); font-weight: 500; }
+.club-hero-copy h1 em { display: block; }
+.club-hero-copy > p { max-width: 580px; margin-bottom: 32px; color: #ddd9d2; font-size: 18px; }
+.club-about { padding: 120px 0; background: #141413; }
+.club-about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 10%; align-items: start; }
+.club-about h2 { margin: 26px 0 0; }
+.club-about .lead { color: #f2efe9; font-size: clamp(19px,2vw,25px); line-height: 1.55; }
+.club-about p:not(.lead) { color: #c7c3bc; }
+.club-benefits { padding: 118px 0 130px; background: #efede8; color: #151412; }
+.club-benefit-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+.club-benefit-card { display: flex; min-height: 265px; flex-direction: column; padding: 27px; border: 1px solid rgba(20,19,17,.16); border-radius: 17px; background: #fff; box-shadow: 0 16px 34px rgba(20,18,14,.08); }
+.club-benefit-card > span { color: #8a671d; font-size: 10px; font-weight: 700; letter-spacing: .14em; }
+.club-benefit-card h3 { margin: 31px 0 14px; font-size: 23px; font-weight: 600; overflow-wrap: anywhere; }
+.club-benefit-card p { margin-top: auto; color: #5a5650; font-size: 14px; line-height: 1.7; }
+.club-access { padding: 125px 0; background: #0a0a0a; }
+.club-access-inner { max-width: 900px; text-align: center; }
+.club-access h2 { margin: 26px auto 18px; font-size: clamp(42px,5vw,68px); }
+.club-access p { max-width: 660px; margin: 0 auto 32px; color: #c8c5bf; }
 .detail-faq { padding: 116px 0; background: #efede8; color: #151412; }
 .detail-faq-grid { display: grid; grid-template-columns: .72fr 1.15fr; gap: 12%; align-items: start; }
 .detail-faq .detail-section-heading { position: sticky; top: 120px; margin: 0; }
@@ -391,6 +421,11 @@ h2 { font-size: clamp(36px, 3.8vw, 56px); font-weight: 500; }
   .detail-offer { padding: 90px 0; }
   .detail-offer-grid { grid-template-columns: 1fr; gap: 45px; }
   .detail-policy { padding: 44px 0; }
+  .renewal-section, .club-about, .club-benefits, .club-access { padding: 88px 0; }
+  .renewal-grid, .club-about-grid { grid-template-columns: 1fr; gap: 45px; }
+  .club-benefit-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .club-hero { min-height: 690px; }
+  .club-hero-bg { background-image: linear-gradient(90deg,rgba(6,6,6,.95),rgba(6,6,6,.66)),linear-gradient(0deg,#0a0a0a 0,transparent 45%),url('/assets/fundadores-cafe.webp'); background-position: center,center,center 25%; background-size: cover,cover,cover; }
   .detail-faq-grid { grid-template-columns: 1fr; gap: 38px; }
   .detail-faq .detail-section-heading { position: static; }
   .detail-hero-index { right: 20px; bottom: 27px; }
@@ -434,6 +469,12 @@ h2 { font-size: clamp(36px, 3.8vw, 56px); font-weight: 500; }
   .offer-prices { grid-template-columns: 1fr; }
   .offer-price { min-height: 78px; }
   .detail-policy-inner { grid-template-columns: 42px minmax(0,1fr); gap: 15px; }
+  .club-benefit-grid { grid-template-columns: 1fr; }
+  .club-benefit-card { min-height: 220px; }
+  .club-hero { min-height: 650px; }
+  .club-hero-copy { padding-top: 110px; }
+  .club-hero-copy h1 { font-size: clamp(40px,11vw,54px); }
+  .club-hero-copy > p { font-size: 15px; }
   .policy-icon { width: 40px; height: 40px; }
   .faq-item summary { font-size: 15px; }
   .detail-testimonials .testimonial-card { flex-basis: min(84vw,350px); min-height: 350px; }

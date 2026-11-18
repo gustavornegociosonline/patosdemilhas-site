@@ -46,8 +46,11 @@ for (const product of products) {
   await mkdir(directory, { recursive: true });
   await writeFile(join(directory, 'index.html'), html);
 }
+const clubDirectory = join(dist, 'clube-de-vantagens');
+await mkdir(clubDirectory, { recursive: true });
+await writeFile(join(clubDirectory, 'index.html'), html);
 await mkdir(join(dist, '.openai'), { recursive: true });
 await cp(join(root, '.openai', 'hosting.json'), join(dist, '.openai', 'hosting.json'), { force: true });
 await writeFile(join(dist, 'robots.txt'), 'User-agent: *\nAllow: /\n');
 const count = homeHtml.length;
-console.log(`Built ${products.length + 1} pages; home HTML ${count} bytes`);
+console.log(`Built ${products.length + 2} pages; home HTML ${count} bytes`);

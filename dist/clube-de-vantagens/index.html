@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR" class="is-preloading">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090909">
+    <meta name="description" content="Conheça a Patos de Milhas, seus cursos, consultorias e comunidades.">
+    <script>
+      try {
+        if (sessionStorage.getItem('patos:page-transition') === '1') {
+          sessionStorage.removeItem('patos:page-transition');
+          document.documentElement.classList.replace('is-preloading', 'incoming-transition');
+        }
+      } catch (_) {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="/styles.css?v=a1f158a10b">
+    <title>Patos de Milhas</title>
+  </head>
+  <body>
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+    <div class="preloader" role="status" aria-label="Carregando Patos de Milhas">
+      <div class="preloader__content">
+        <img src="/assets/mascote-patos-de-milhas.webp" alt="" width="74" height="74">
+        <span class="preloader__wordmark">PATOS <b>DE</b> MILHAS</span>
+        <span class="preloader__track" aria-hidden="true"><i></i></span>
+      </div>
+    </div>
+    <div class="page-transition" aria-hidden="true">
+      <span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span>
+      <span style="--i:3"></span><span style="--i:4"></span><span style="--i:5"></span>
+      <span style="--i:6"></span><span style="--i:7"></span><span style="--i:8"></span>
+    </div>
+    <div id="app"></div>
+    <script src="/assets/gsap.min.js" defer></script>
+    <script src="/assets/ScrollTrigger.min.js" defer></script>
+    <script src="/assets/lenis.min.js" defer></script>
+    <script type="module" src="/app.js?v=a1f158a10b"></script>
+  </body>
+</html>
