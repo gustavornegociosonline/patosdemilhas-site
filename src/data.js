@@ -51,7 +51,7 @@ export const products = [
     ],
   },
   {
-    slug: 'gestao-de-milhas', title: 'Gestão de Milhas', type: 'Serviço', group: 'Gestão de Milhas', source: 'Guia do site',
+    slug: 'gestao-de-milhas', title: 'GESTÃO DE MILHAS', type: 'Serviço', group: 'Gestão de Milhas', source: 'Guia do site',
     summary: 'Organização e estratégia para seus pontos e milhas, com acompanhamento especializado e planejamento de uso conforme seus objetivos.',
     headline: 'Mais estratégia para suas milhas. Mais tempo para você.',
     description: 'Um serviço criado para quem não tem tempo de se dedicar aos estudos sobre milhas, mas deseja aproveitar seus benefícios. A equipe organiza, otimiza e cuida dos detalhes conforme os objetivos apresentados.',
