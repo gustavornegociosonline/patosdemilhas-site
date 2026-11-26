@@ -1,4 +1,4 @@
-import { products, productHref, contactHref, whatsapp, clubBenefits } from './data.js?v=c195098b99';
+import { products, productHref, contactHref, whatsapp, clubBenefits } from './data.js?v=fabc32153e';
 
 const root = document.querySelector('#app');
 const slug = location.pathname.match(/^\/produtos\/([^/]+)\/?$/)?.[1];
@@ -328,7 +328,7 @@ if (!reducedMotion && window.gsap && window.ScrollTrigger) {
   }
   if (!compact) {
     const flight = document.querySelector('.flight-intro');
-    if (flight) gsap.fromTo('.flight-photo', { yPercent: 3, scale: 1.08 }, { yPercent: -4, scale: 1, ease: 'none', scrollTrigger: { trigger: flight, start: 'top bottom', end: 'bottom top', scrub: 1 } });
+    if (flight) gsap.fromTo('.flight-photo', { autoAlpha: .82 }, { autoAlpha: 1, ease: 'none', scrollTrigger: { trigger: flight, start: 'top 90%', end: 'top 55%', scrub: .7 } });
     document.querySelectorAll('.founders-image img, .premium-photo > img').forEach(image => gsap.fromTo(image, { yPercent: 4, scale: 1.08 }, { yPercent: -4, scale: 1, ease: 'none', scrollTrigger: { trigger: image.parentElement, start: 'top bottom', end: 'bottom top', scrub: .8 } }));
     document.querySelectorAll('.product-cloud').forEach((cloud, index) => gsap.to(cloud, { xPercent: index ? 12 : -12, yPercent: index ? 10 : -8, ease: 'none', scrollTrigger: { trigger: '.products-sky', start: 'top bottom', end: 'bottom top', scrub: 1 } }));
   }
