@@ -61,7 +61,9 @@ function home() {
   document.title = 'Patos de Milhas | Educação, gestão de milhas e viagens';
   document.querySelector('meta[name="description"]').content = 'Educação para dominar suas milhas, gestão para aproveitar seu potencial e viagens planejadas com cuidado.';
   return `${header()}<main>
-    <section class="sky-hero" aria-labelledby="hero-title"><div class="sky-bg sky-bg-home" aria-hidden="true"></div><div class="container hero-grid"><div class="hero-copy"><h1 class="intro-item" id="hero-title"><span>Inteligência em cada escolha.</span><em>Cuidado em cada detalhe.</em></h1><p class="intro-item">Educação para dominar suas milhas. Gestão para aproveitar seu potencial. Viagens planejadas para viver novas histórias.</p><div class="hero-actions intro-item"><a class="button button-gold" href="#solucoes">Conheça nossas soluções ${arrow}</a><a class="button button-glass" href="#sobre">Conheça a Patos de Milhas <span aria-hidden="true">↓</span></a></div></div></div></section>
+    <section class="sky-hero" aria-labelledby="hero-title"><div class="sky-bg sky-bg-home" aria-hidden="true"></div><div class="container hero-grid"><div class="hero-copy"><h1 class="intro-item" id="hero-title"><span>Inteligência em cada escolha.</span><em>Cuidado em cada detalhe.</em></h1><p class="intro-item">Educação para dominar suas milhas. Gestão para aproveitar seu potencial. Viagens planejadas para viver novas histórias.</p><div class="hero-actions intro-item"><a class="button button-gold" href="#solucoes">Conheça nossas soluções ${arrow}</a><button class="button button-glass" type="button" data-open-video>Conheça a Patos de Milhas <span aria-hidden="true">↓</span></button></div></div></div></section>
+
+    <dialog class="video-modal" data-video-modal aria-labelledby="video-modal-title"><div class="video-modal__panel"><div class="video-modal__header"><div><span class="pill pill-light">PATOS DE MILHAS</span><h2 id="video-modal-title">Conheça a nossa história.</h2></div><button class="video-modal__close" type="button" data-close-video aria-label="Fechar vídeo">×</button></div><div class="video-modal__media"><video controls playsinline preload="metadata" poster="/assets/hero-casal-aeroporto.webp"><source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">Seu navegador não consegue reproduzir este vídeo.</video></div><p class="video-modal__note">Vídeo demonstrativo temporário. O arquivo da apresentação será inserido aqui depois.</p></div></dialog>
 
     <section class="flight-intro" id="sobre">${flightDivider()}<div class="container flight-grid"><div class="flight-copy reveal" data-motion="left"><span class="pill pill-light">QUEM SOMOS</span><h2>Quem somos</h2><p>Somos um casal apaixonado por viagens, e encontramos nas milhas a melhor forma de realizar os nossos sonhos em conhecer novos lugares e visitar destinos incríveis.</p><p>Através do nosso conhecimento em milhas já visitamos inúmeras cidades, estados e países e na grande maioria estas foram a custo zero.</p><p>Então, vivendo dessa realidade, resolvemos criar a Patos de Milhas para dividir com as pessoas essas experiências incríveis e mostrar que seus sonhos podem sim ser realizados através das milhas.</p><p>Saiba tudo sobre o fantástico mundo das milhas e venha embarcar nessa viagem conosco.</p><p class="founder-signature">Diego Amorim e Francielle Castro</p></div><div class="flight-art"><img class="flight-photo" src="/assets/fundadores-cidade.webp" alt="Diego e Francielle durante uma viagem"></div></div></section>
 
@@ -214,6 +216,17 @@ document.querySelectorAll('[data-gallery-step]').forEach(button => button.addEve
   const gap = parseFloat(getComputedStyle(tripGallery).columnGap) || 0;
   tripGallery.scrollBy({ left: Number(button.dataset.galleryStep) * (card.getBoundingClientRect().width + gap), behavior: reducedMotion ? 'auto' : 'smooth' });
 }));
+
+const videoModal = document.querySelector('[data-video-modal]');
+const video = videoModal?.querySelector('video');
+document.querySelector('[data-open-video]')?.addEventListener('click', () => {
+  if (!videoModal) return;
+  videoModal.showModal();
+  video?.play().catch(() => {});
+});
+document.querySelector('[data-close-video]')?.addEventListener('click', () => videoModal?.close());
+videoModal?.addEventListener('click', event => { if (event.target === videoModal) videoModal.close(); });
+videoModal?.addEventListener('close', () => { if (video) { video.pause(); video.currentTime = 0; } });
 
 if (!reducedMotion && window.gsap && window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
