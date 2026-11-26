@@ -25,6 +25,7 @@ const publicAssets = [
   'curso-gestao-milhas.webp', 'grupo-alerta-emissoes.webp',
   'viagem-snowland-gramado.jpg', 'viagem-louvre-paris.jpeg',
   'viagem-torre-eiffel-paris.jpeg', 'viagem-torre-eiffel-selfie.jpg',
+  'viagem-praia.webp',
   'gsap.min.js', 'ScrollTrigger.min.js', 'lenis.min.js',
 ];
 for (const file of publicAssets) {
