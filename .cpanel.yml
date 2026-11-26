@@ -1,0 +1,8 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/paginasq/patosdemilhas.com.br/
+    - /bin/cp -R assets $DEPLOYPATH
+    - /bin/cp -R produtos $DEPLOYPATH
+    - /bin/cp -R clube-de-vantagens $DEPLOYPATH
+    - /bin/cp index.html app.js data.js styles.css robots.txt BingSiteAuth.xml $DEPLOYPATH
