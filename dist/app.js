@@ -1,4 +1,4 @@
-import { products, productHref, contactHref, whatsapp, clubBenefits } from './data.js?v=dec90b7ea4';
+import { products, productHref, contactHref, whatsapp, clubBenefits } from './data.js?v=f2ad3b60e2';
 
 const root = document.querySelector('#app');
 const slug = location.pathname.match(/^\/produtos\/([^/]+)\/?$/)?.[1];
@@ -86,7 +86,7 @@ function home() {
 
     <section class="testimonials" aria-labelledby="testimonials-title"><div class="container testimonials-heading"><span class="pill pill-light">CONHECIMENTO QUE TRANSFORMA</span><h2 id="testimonials-title">Eles aprenderam.<br><em>As conquistas vieram.</em></h2><p>Feedback de alguns dos nossos mais de 3.500 alunos pelo mundo que colocaram o aprendizado em prática e transformaram pontos e milhas em novas experiências de viagem!</p><a class="button button-dark" href="#educacao">Conhecer cursos e consultoria ${arrow}</a></div><div class="testimonial-marquee" role="region" aria-label="Depoimentos de alunos. A faixa se move continuamente; passe o cursor ou foque um card para pausar."><div class="testimonial-track"><div class="testimonial-set">${testimonials.map(testimonialCard).join('')}</div><div class="testimonial-set" aria-hidden="true">${testimonials.map(testimonialCard).join('')}</div></div></div></section>
 
-    <section class="groups" id="grupos"><div class="container"><div class="section-heading reveal"><span class="pill pill-light">GRUPOS E OPORTUNIDADES</span><h2>Boas escolhas começam <em>com a informação certa.</em></h2></div><div class="group-grid">${products.filter(item => item.group === 'Grupos').map((item, index) => `<article class="group-card reveal"><span>GRUPO VIP · TELEGRAM</span><h3>${item.title}</h3><strong>${item.summary}</strong><p>${item.description}</p><a class="button button-gold" href="${productHref(item)}">Conhecer o grupo ${arrow}</a></article>`).join('')}</div></div></section>
+    <section class="groups" id="grupos"><div class="container"><div class="section-heading reveal"><span class="pill pill-light">GRUPOS E OPORTUNIDADES</span><h2>Boas escolhas começam <em>com as informações certas.</em></h2></div><div class="group-grid">${products.filter(item => item.group === 'Grupos').map((item, index) => `<article class="group-card reveal"><span>GRUPO VIP · TELEGRAM</span><h3>${item.title}</h3><strong>${item.summary}</strong><p>${item.description}</p><a class="button button-gold" href="${productHref(item)}">Conhecer o grupo ${arrow}</a></article>`).join('')}</div></div></section>
 
     <section class="club" id="clube"><div class="container club-grid"><div class="reveal"><span class="pill">CLUBE DE VANTAGENS</span><h2>Mais benefícios <em>em cada etapa.</em></h2></div><div class="reveal"><p>Benefício exclusivo para alunos ativos da Consultoria Executiva Premium, com descontos e condições apresentados por parceiros.</p><a class="button button-gold" href="/clube-de-vantagens/">Conhecer os benefícios ${arrow}</a></div></div></section>
 
