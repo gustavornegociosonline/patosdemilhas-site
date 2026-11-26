@@ -24,7 +24,7 @@ export const products = [
   },
   {
     slug: 'consultoria-executiva-premium', title: 'Consultoria Executiva Premium', type: 'Consultoria', group: 'Consultoria', source: 'Guia do site',
-    summary: 'Seis meses de acompanhamento, com encontros ao vivo, materiais e suporte para colocar suas estratégias de milhas em prática.',
+    summary: 'Seis meses de acompanhamento, com 1 encontro mensal, on-line e ao vivo, material didático e suporte via WhatsApp para colocar suas estratégias de milhas em prática.',
     headline: 'Aprenda com acompanhamento.',
     description: 'Uma consultoria para pessoas práticas que valorizam aprendizado guiado, troca de experiências, consultoria especializada, suporte e networking.',
     audience: 'Para quem deseja viajar mais, reduzir custos e aplicar estratégias de pontos e milhas no dia a dia com acompanhamento.',

@@ -1,4 +1,4 @@
-import { products, productHref, contactHref, whatsapp, clubBenefits } from './data.js?v=3e1122d3ac';
+import { products, productHref, contactHref, whatsapp, clubBenefits } from './data.js?v=5c6c8a932a';
 
 const root = document.querySelector('#app');
 const slug = location.pathname.match(/^\/produtos\/([^/]+)\/?$/)?.[1];
@@ -75,7 +75,7 @@ function home() {
 
     <section class="solutions" id="solucoes"><div class="container"><div class="section-heading reveal"><span class="pill pill-light">SOLUÇÕES PARA O SEU MOMENTO</span><h2>Como podemos ajudar você <em>a ir mais longe?</em></h2><p>Aprenda sobre milhas, tenha orientação para suas decisões, delegue a gestão ou conte conosco para planejar sua viagem.</p></div><div class="solution-grid">
       <article class="solution-card reveal" id="educacao"><span>APRENDA NO SEU RITMO</span><h3>Curso de Milhas</h3><p>Aprenda a acumular e utilizar pontos e milhas com estratégia. Conheça o método A.R.T.E. e aplique o conhecimento aos seus objetivos.</p><a href="#produtos">Conhecer os cursos ${arrow}</a></article>
-      <article class="solution-card reveal"><span>APRENDA COM ACOMPANHAMENTO</span><h3>Consultoria Executiva Premium</h3><p>Seis meses de acompanhamento, com encontros ao vivo, materiais e suporte para colocar suas estratégias de milhas em prática.</p><a href="/produtos/consultoria-executiva-premium/">Conhecer a consultoria ${arrow}</a></article>
+      <article class="solution-card reveal"><span>APRENDA COM ACOMPANHAMENTO</span><h3>Consultoria Executiva Premium</h3><p>Seis meses de acompanhamento, com 1 encontro mensal, on-line e ao vivo, material didático e suporte via WhatsApp para colocar suas estratégias de milhas em prática.</p><a href="/produtos/consultoria-executiva-premium/">Conhecer a consultoria ${arrow}</a></article>
       <article class="solution-card reveal"><span>DELEGUE A GESTÃO</span><h3>Gestão de Milhas</h3><p>Conte com acompanhamento especializado para organizar seus pontos e milhas, avaliar oportunidades e planejar o uso conforme seus objetivos.</p><a href="/produtos/gestao-de-milhas/">Conhecer a gestão ${arrow}</a></article>
       <article class="solution-card reveal" id="viagens"><span>VIAJE COM CUIDADO</span><h3>Concierge de Viagens</h3><p>Passagens, hospedagens, pacotes e experiências planejadas para o seu perfil, com atendimento personalizado do planejamento ao retorno.</p><a href="/produtos/concierge-de-viagens/">Planejar minha viagem ${arrow}</a></article>
     </div></div></section>
